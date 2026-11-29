@@ -1347,54 +1347,63 @@
     syncNote.hidden = true;
 
     var ref = db.ref('rooms/' + code);
-    ref.once('value').then(function(snap){
-      var val = snap.val();
-      var players = (val && val.players) || {};
-      var slot = null;
-      if(!players.p1) slot = 'p1';
-      else if(!players.p2) slot = 'p2';
-      if(!slot){
+    // Oyuncu yeri transaction ile atomik kapılır: eskiden iki telefon da odayı
+    // önce okuyup ikisi de kendini Oyuncu 1 sanıyordu, üstüne köke yapılan
+    // set diğer oyuncuyu siliyordu. Transactionda sunucu yerleri sırayla dağıtır,
+    // ilk giren p1 ikinci giren p2 olur, ikisi birden aynı yeri alamaz.
+    var playerData = { name: enteredName(), found: 0, done: false, won: false, joinedAt: nowServer() };
+    var claimedSlot = null;
+    ref.transaction(function(current){
+      if(current === null){
+        claimedSlot = 'p1';
+        var room = { status: 'waiting', board: randomBoard(), createdAt: nowServer(), players: {} };
+        room.players.p1 = playerData;
+        return room;
+      }
+      var players = current.players || {};
+      if(!players.p1) claimedSlot = 'p1';
+      else if(!players.p2) claimedSlot = 'p2';
+      else return; // oda dolu, transaction iptal
+      players[claimedSlot] = playerData;
+      current.players = players;
+      if(current.status === 'finished') current.status = 'waiting';
+      return current;
+    }).then(function(result){
+      if(!result || !result.committed || !claimedSlot){
         roomStatus.textContent = 'Bu oda dolu iki oyuncu zaten var başka bir kod deneyin';
         youAreVal.textContent = 'giremedin';
-        return null;
+        return;
       }
-      mySlot = slot;
-      opponentSlot = (slot === 'p1') ? 'p2' : 'p1';
+      // Son söz transactionın yazdığı veri: yerim orada gerçekten duruyor mu bak
+      var snapVal = result.snapshot ? result.snapshot.val() : null;
+      var snapPlayers = (snapVal && snapVal.players) || {};
+      if(!snapPlayers[claimedSlot]){
+        roomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
+        setFbStatus('err', 'Canlı sunucuya yazılamadı');
+        return;
+      }
+      mySlot = claimedSlot;
+      opponentSlot = (mySlot === 'p1') ? 'p2' : 'p1';
       roomRef = ref;
       youAreVal.textContent = myDisplayName();
       refreshNameUI();
-      var chain;
-      if(!val){
-        chain = ref.set({
-          status: 'waiting',
-          board: randomBoard(),
-          createdAt: firebase.database.ServerValue.TIMESTAMP
-        }).then(function(){ return ref.child('players/' + slot).set(freshPlayer()); });
-      } else {
-        chain = ref.child('players/' + slot).set(freshPlayer());
-        if(val.status === 'finished'){
-          chain = chain.then(function(){ return ref.update({ status: 'waiting' }); });
-        }
-      }
-      return chain.then(function(){
-        try{ ref.child('players/' + slot).onDisconnect().remove(); }catch(e){}
-        ref.on('value', onRoomUpdate, function(err){
-          setFbStatus('err', 'Oda dinlenemedi veritabanı izni hatası');
-          roomStatus.textContent = 'Bağlantı hatası oldu sayfayı yenileyip tekrar dene';
-        });
-        // Oda ekranına uygun başlangıç mesajı
-        stopTimer(); stopCountdown(); playing = false;
-        next = 1; timeLeft = LIMIT;
-        overlay.hidden = false;
-        startBtn.hidden = false;
-        ovTitle.classList.remove('count');
-        ovScore.hidden = true;
-        ovTitle.textContent = 'Odaya girdin';
-        ovText.textContent = 'Arkadaşın da aynı kodu girince Başlat aktif olur biriniz basınca ikiniz de aynı anda başlarsınız';
-        startBtn.textContent = 'Başlat';
-        renderPreview();
-        updateHUD();
+      try{ ref.child('players/' + mySlot).onDisconnect().remove(); }catch(e){}
+      ref.on('value', onRoomUpdate, function(err){
+        setFbStatus('err', 'Oda dinlenemedi veritabanı izni hatası');
+        roomStatus.textContent = 'Bağlantı hatası oldu sayfayı yenileyip tekrar dene';
       });
+      // Oda ekranına uygun başlangıç mesajı
+      stopTimer(); stopCountdown(); playing = false;
+      next = 1; timeLeft = LIMIT;
+      overlay.hidden = false;
+      startBtn.hidden = false;
+      ovTitle.classList.remove('count');
+      ovScore.hidden = true;
+      ovTitle.textContent = 'Odaya girdin';
+      ovText.textContent = 'Arkadaşın da aynı kodu girince Başlat aktif olur biriniz basınca ikiniz de aynı anda başlarsınız';
+      startBtn.textContent = 'Başlat';
+      renderPreview();
+      updateHUD();
     }).catch(function(err){
       roomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
       setFbStatus('err', 'Canlı sunucuya yazılamadı');
