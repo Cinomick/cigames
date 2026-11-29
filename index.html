@@ -154,6 +154,27 @@
     -webkit-user-select:text; user-select:text;
     -webkit-touch-callout:default;
   }
+
+  /* ---- Hafıza oyunu + rekor şeridi (2026-11-30) ---- */
+  .mini-mem{display:grid;grid-template-columns:repeat(4,22px);gap:4px}
+  .mini-mem i{width:22px;height:22px;background:var(--card2);border:1px solid var(--line);border-radius:5px;display:block;font-style:normal;text-align:center;line-height:22px;font-size:13px}
+  .mini-mem i.open{background:var(--green-soft);border-color:var(--green)}
+  .records{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .records .rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;color:var(--muted)}
+  .records .rec b{color:var(--text);font-family:"Patrick Hand",sans-serif;font-weight:400}
+  .g-hafiza .hud{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .g-hafiza .hud .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:86px}
+  .g-hafiza .hud .stat label{display:block;font-size:12px;color:var(--muted)}
+  .g-hafiza .hud .stat b{font-family:"Patrick Hand",sans-serif;font-weight:400;font-size:20px}
+  .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:460px;margin:14px auto}
+  .mem-grid.hard{grid-template-columns:repeat(4,1fr);max-width:560px}
+  .mem-card{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  .mem-card:active{transform:scale(.94)}
+  .mem-card.open{background:var(--card);border-color:var(--green)}
+  .mem-card.done{background:var(--green-soft);border-color:var(--green);cursor:default}
+  .mem-card.wrong{background:#fbe4e0;border-color:#d8402f}
+  .mem-win{text-align:center;padding:14px 0 4px;font-family:"Patrick Hand",sans-serif;font-size:22px}
+
 </style>
 <style>
   /* ============ SCHULTE (g-schulte) ============ */
@@ -427,11 +448,19 @@
     <div class="site-head">
       <h1 class="logo">ci<span>games</span></h1>
       <p class="tagline">Çınar'ın oyunları, hepsi tek yerde</p>
-      <p class="head-note">Burada şimdilik dört oyun var. Yeni oyun yaptıkça buraya ekleyeceğiz, hepsi bu sayfanın içinde açılacak — ayrı site aramak yok.</p>
+      <p class="head-note">Burada şimdilik beş oyun var. Yeni oyun yaptıkça buraya ekleyeceğiz, hepsi bu sayfanın içinde açılacak — ayrı site aramak yok.</p>
     </div>
 
     <h2 class="sec-title">Oyunlar</h2>
     <p class="sec-sub">birini seç, hemen oyna</p>
+
+    <div class="records" id="recordsBar" aria-label="Rekorların">
+      <span class="rec">Schulte en iyi: <b id="rec-schulte">—</b></span>
+      <span class="rec">Yılan rekor: <b id="rec-yilan">—</b></span>
+      <span class="rec">Araba rekor: <b id="rec-araba">—</b></span>
+      <span class="rec">Labirent en iyi: <b id="rec-labirent">—</b></span>
+      <span class="rec">Hafıza en iyi: <b id="rec-hafiza">—</b></span>
+    </div>
 
     <div class="game-grid">
       <article class="gcard">
@@ -474,6 +503,16 @@
         <button class="play-btn" type="button" data-open="labirent">Oyna</button>
       </article>
 
+      <article class="gcard">
+        <div class="preview" aria-hidden="true">
+          <div class="mini-mem"><i class="open">🍎</i><i>?</i><i>?</i><i class="open">🍎</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div>
+        </div>
+        <h3>Hafıza Oyunu</h3>
+        <p>Kartları çevir, aynı resimleri eşleştir. Az hamlede bitir, süreni ve hamleni rekorla karşılaştır.</p>
+        <p class="meta"><b>Tek kişilik</b> · kolay (8 çift) ve zor (12 çift) seviye</p>
+        <button class="play-btn" type="button" data-open="hafiza">Oyna</button>
+      </article>
+
       <article class="gcard soon">
         <div class="preview" aria-hidden="true"><span class="soon-art">sıradaki oyun buraya…</span></div>
         <h3>Yeni oyun yolda</h3>
@@ -483,7 +522,7 @@
     </div>
 
     <footer class="site-foot">
-      <span class="hand">cigames</span> — yeni oyun yaptıkça bu sayfa büyür. Skorlar şimdilik sadece bu oturumda tutulur, sayfayı kapatınca sıfırlanır.
+      <span class="hand">cigames</span> — yeni oyun yaptıkça bu sayfa büyür. Rekorların bu telefonda saklanır — sayfayı kapatsan da, yarın da burada durur.
     </footer>
   </main>
 
@@ -817,12 +856,45 @@
       </p>
     </div>
   </section>
+
+  <!-- ================= HAFIZA ================= -->
+  <section id="view-hafiza" hidden>
+    <div class="game-top">
+      <button class="back-btn" type="button" data-back>← Tüm oyunlar</button>
+      <span class="where">cigames / hafıza</span>
+      <button class="back-btn fs-btn" type="button" data-fs>Tam ekran</button>
+    </div>
+    <div class="g-hafiza">
+      <header>
+        <h1>Hafıza <span>oyunu</span></h1>
+        <p class="sub">Kartları çevir, aynı resimleri eşleştir. Hepsini bulunca oyun biter — az hamle, iyi skor.</p>
+      </header>
+      <div class="hud">
+        <div class="stat"><label>Hamle</label><b id="hMoves">0</b></div>
+        <div class="stat"><label>Eşleşen</label><b id="hPairs">0 / 8</b></div>
+        <div class="stat"><label>Süre</label><b id="hTime">0,0</b></div>
+        <div class="stat"><label>En iyi</label><b id="hBest">—</b></div>
+      </div>
+      <div class="controls">
+        <div class="group">
+          <button class="btn" id="hNewBtn" type="button">Yeni oyun</button>
+          <button class="btn ghost" id="hEasyBtn" type="button" aria-pressed="true">Kolay · 8 çift</button>
+          <button class="btn ghost" id="hHardBtn" type="button" aria-pressed="false">Zor · 12 çift</button>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="mem-grid" id="hGrid" aria-label="Hafıza kartları"></div>
+        <p class="mem-win" id="hWin" hidden></p>
+      </div>
+      <p class="hint">İpucu: kartların yerini aklında tut, önce köşelerdekileri aç. Yanlış eşleşmede kartlar 0,7 saniye sonra kapanır.</p>
+    </div>
+  </section>
 </div>
 
 <script>
 /* ============ PLATFORM YÖNLENDİRME ============ */
 (function(){
-  var views = { home: document.getElementById('view-home'), schulte: document.getElementById('view-schulte'), yilan: document.getElementById('view-yilan'), araba: document.getElementById('view-araba'), labirent: document.getElementById('view-labirent') };
+  var views = { home: document.getElementById('view-home'), schulte: document.getElementById('view-schulte'), yilan: document.getElementById('view-yilan'), araba: document.getElementById('view-araba'), labirent: document.getElementById('view-labirent'), hafiza: document.getElementById('view-hafiza') };
   var current = 'home';
   function show(name){
     if(!views[name]) name = 'home';
@@ -908,7 +980,7 @@
   window.__cigamesCurrent = function(){ return current; };
 
   /* Oyun ekranlarında basılı tutma menüsünü ve metin seçimini engelle (yazı kutuları hariç) */
-  ['view-schulte','view-yilan','view-araba','view-labirent'].forEach(function(id){
+  ['view-schulte','view-yilan','view-araba','view-labirent','view-hafiza'].forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
     function inField(e){
@@ -985,6 +1057,7 @@
   var gameStartStamp = 0;
   var bestFound = 0;
   var bestTimeUsed = null;
+  try{ var _sb = parseFloat(localStorage.getItem('cigames-schulte-best') || ''); if(!isNaN(_sb)) bestTimeUsed = _sb; }catch(e){}
 
   var mode = 'solo';           // 'solo' | 'race'
   var countdownTimer = null;
@@ -1225,7 +1298,7 @@
 
     if(mode === 'solo'){
       if(won){
-        if(bestTimeUsed === null || used < bestTimeUsed) bestTimeUsed = used;
+        if(bestTimeUsed === null || used < bestTimeUsed){ bestTimeUsed = used; try{ localStorage.setItem('cigames-schulte-best', String(used)); }catch(e){} }
       }
       if(found > bestFound) bestFound = found;
       if(bestTimeUsed !== null){
@@ -1803,6 +1876,7 @@
 
         var snake, prevSnake, dir, dirQueue, food, goldFood, goldUntil;
         var score = 0, best = 0;
+        try{ var _yb = parseInt(localStorage.getItem('cigames-yilan-best') || '0', 10); if(!isNaN(_yb)) best = _yb; }catch(e){}
         var state = 'ready'; // ready | playing | paused | dying | over
         var baseSpeed = parseInt(speedSel.value, 10);
         var currentSpeed = baseSpeed;
@@ -1936,7 +2010,7 @@
         function quitGame() {
           if (state !== 'playing' && state !== 'paused' && state !== 'dying') return;
           state = 'over';
-          if (score > best) best = score;
+          if (score > best) { best = score; try{ localStorage.setItem('cigames-yilan-best', String(best)); }catch(e){} }
           updateStats();
           mainBtn.textContent = 'Başlat';
           setOverlay(true, 'Oyun Bitti', 'Menüye döndüğün için oyun burada bitti.', 'Skorun: ' + score + '  ·  En yüksek: ' + best, 'Tekrar Oyna');
@@ -1952,7 +2026,7 @@
 
         function finishGameOver() {
           state = 'over';
-          if (score > best) best = score;
+          if (score > best) { best = score; try{ localStorage.setItem('cigames-yilan-best', String(best)); }catch(e){} }
           updateStats();
           mainBtn.textContent = 'Başlat';
           var msg = score >= 100 ? 'Efsane oynadın, yılan bayağı büyüdü.' :
@@ -2303,6 +2377,7 @@
         var pausedFrom = "running", pausedAt = 0;
         var player, enemies, coins, particles, floaters, trees;
         var speed, distM, score, best = 0, coinsGot, nearMiss;
+        try{ var _ab = parseInt(localStorage.getItem('cigames-araba-best') || '0', 10); if(!isNaN(_ab)) best = _ab; }catch(e){}
         var roadOffset, spawnTimer, coinTimer, lastTime, rafId;
         var combo, comboTimer, shake, wreck, wreckTilt, crashAt, crashLast;
         var countStart, lastCount, treeGap, exhaustAcc;
@@ -2786,7 +2861,7 @@
           engineStop();
           if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
           var isRecord = score > best;
-          if (isRecord) best = score;
+          if (isRecord) { best = score; try{ localStorage.setItem('cigames-araba-best', String(Math.floor(best))); }catch(e){} }
           updateHud();
           finalScore.textContent = Math.floor(score);
           finalDetail.textContent =
@@ -3554,6 +3629,7 @@
   var state = 'ready';   // ready | playing | won
   var px = 0, pz = 0, yaw = -Math.PI/2, pitch = 0;
   var elapsed = 0, distWalked = 0, best = null;
+  try{ var _lb = parseFloat(localStorage.getItem('cigames-labirent-best') || ''); if(!isNaN(_lb)) best = _lb; }catch(e){}
   var keys = { fwd:false, back:false, left:false, right:false, turnL:false, turnR:false };
   var joy = { x:0, y:0, id:null };   // mobil joystick vektörü (-1..1)
   var bobT = 0, stepT = 0, bumpT = 0, orbitT = 0;
@@ -3606,7 +3682,7 @@
     state = 'won';
     winSound();
     var isBest = best === null || elapsed < best;
-    if(isBest) best = elapsed;
+    if(isBest){ best = elapsed; try{ localStorage.setItem('cigames-labirent-best', String(elapsed)); }catch(e){} }
     finalTime.textContent = fmtT(elapsed) + ' sn';
     finalDetail.textContent = (isBest ? 'Bu senin en hızlı çıkışın. ' : 'En iyin ' + fmtT(best) + ' sn. ') + Math.round(distWalked) + ' metre yürüdün.';
     winOverlay.hidden = false;
@@ -3895,6 +3971,92 @@
   }
 })();
 </script>
+
+
+<script>/* ===== HAFIZA ===== */
+(function(){
+  var grid = document.getElementById('hGrid');
+  var movesEl = document.getElementById('hMoves'), pairsEl = document.getElementById('hPairs'),
+      timeEl = document.getElementById('hTime'), bestEl = document.getElementById('hBest'),
+      winEl = document.getElementById('hWin');
+  var EMOJI = ['🍎','🍌','🍇','🍓','🐶','🐱','🦁','🐸','🚗','⚽','🎸','🌙'];
+  var pairs = 8, deck = [], open = [], moves = 0, matched = 0, lock = false,
+      startAt = null, timerId = null, audio = null;
+  function bestLoad(){ try{ var b = JSON.parse(localStorage.getItem('cigames-hafiza-best') || 'null'); return b && b.moves ? b : null; }catch(e){ return null; } }
+  function bestShow(){ var b = bestLoad(); bestEl.textContent = b ? b.moves + ' hamle · ' + b.time.toFixed(1).replace('.', ',') + ' sn' : '—'; }
+  function beep(f, d){ try{ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); var o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.value = 0.06; o.connect(g); g.connect(audio.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + d); o.stop(audio.currentTime + d); }catch(e){} }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fmt(s){ return s.toFixed(1).replace('.', ','); }
+  function newGame(n){
+    pairs = n || pairs; deck = shuffle(EMOJI.slice(0, pairs).concat(EMOJI.slice(0, pairs)));
+    open = []; moves = 0; matched = 0; lock = false; startAt = null; winEl.hidden = true;
+    if(timerId){ clearInterval(timerId); timerId = null; }
+    timeEl.textContent = '0,0'; movesEl.textContent = '0'; pairsEl.textContent = '0 / ' + pairs;
+    grid.classList.toggle('hard', pairs > 8);
+    grid.innerHTML = '';
+    deck.forEach(function(sym, i){
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'mem-card'; c.textContent = '?'; c.setAttribute('aria-label', 'Kart ' + (i + 1));
+      c.addEventListener('click', function(){ flip(c, i); });
+      grid.appendChild(c);
+    });
+    bestShow();
+  }
+  function tick(){ if(startAt) timeEl.textContent = fmt((Date.now() - startAt) / 1000); }
+  function flip(card, i){
+    if(lock || card.classList.contains('open') || card.classList.contains('done')) return;
+    if(!startAt){ startAt = Date.now(); timerId = setInterval(tick, 100); }
+    card.classList.add('open'); card.textContent = deck[i]; beep(520, 0.08);
+    open.push({card: card, sym: deck[i]});
+    if(open.length === 2){
+      moves++; movesEl.textContent = String(moves);
+      if(open[0].sym === open[1].sym){
+        open.forEach(function(o){ o.card.classList.remove('open'); o.card.classList.add('done'); });
+        matched++; pairsEl.textContent = matched + ' / ' + pairs; open = []; beep(880, 0.15);
+        if(matched === pairs){
+          clearInterval(timerId); timerId = null;
+          var secs = (Date.now() - startAt) / 1000, b = bestLoad();
+          var isBest = !b || moves < b.moves || (moves === b.moves && secs < b.time);
+          if(isBest){ try{ localStorage.setItem('cigames-hafiza-best', JSON.stringify({moves: moves, time: secs})); }catch(e){} }
+          winEl.textContent = (isBest ? 'Yeni rekor! ' : '') + pairs + ' çifti ' + moves + ' hamlede, ' + fmt(secs) + ' saniyede buldun.';
+          winEl.hidden = false; bestShow(); beep(660, 0.2); setTimeout(function(){ beep(990, 0.3); }, 180);
+          if(navigator.vibrate){ try{ navigator.vibrate(60); }catch(e){} }
+        }
+      } else {
+        lock = true;
+        var a = open[0], b2 = open[1]; open = [];
+        setTimeout(function(){
+          a.card.classList.add('wrong'); b2.card.classList.add('wrong');
+          setTimeout(function(){
+            [a, b2].forEach(function(o){ o.card.classList.remove('open', 'wrong'); o.card.textContent = '?'; });
+            lock = false;
+          }, 250);
+        }, 450);
+      }
+    }
+  }
+  document.getElementById('hNewBtn').addEventListener('click', function(){ newGame(); });
+  document.getElementById('hEasyBtn').addEventListener('click', function(){ this.setAttribute('aria-pressed', 'true'); document.getElementById('hHardBtn').setAttribute('aria-pressed', 'false'); newGame(8); });
+  document.getElementById('hHardBtn').addEventListener('click', function(){ this.setAttribute('aria-pressed', 'false'); document.getElementById('hEasyBtn').setAttribute('aria-pressed', 'false'); this.setAttribute('aria-pressed', 'true'); newGame(12); });
+  var __prevH = window.__cigamesOnShow;
+  window.__cigamesOnShow = function(name){ if(__prevH) __prevH(name); if(name === 'hafiza' && !grid.children.length) newGame(8); };
+  newGame(8);
+})();</script>
+<script>/* ===== REKOR ŞERİDİ ===== */
+(function(){
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function setTxt(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; }
+  function refresh(){
+    var s = get('cigames-schulte-best'); setTxt('rec-schulte', s ? parseFloat(s).toFixed(1).replace('.', ',') + ' sn' : '—');
+    var y = get('cigames-yilan-best'); setTxt('rec-yilan', y && +y > 0 ? y : '—');
+    var a = get('cigames-araba-best'); setTxt('rec-araba', a && +a > 0 ? a : '—');
+    var l = get('cigames-labirent-best'); setTxt('rec-labirent', l ? parseFloat(l).toFixed(1).replace('.', ',') + ' sn' : '—');
+    try{ var h = JSON.parse(get('cigames-hafiza-best') || 'null'); setTxt('rec-hafiza', h ? h.moves + ' hamle' : '—'); }catch(e){ setTxt('rec-hafiza', '—'); }
+  }
+  var __prevR = window.__cigamesOnShow;
+  window.__cigamesOnShow = function(name){ if(__prevR) __prevR(name); if(name === 'home') refresh(); };
+  refresh();
+})();</script>
 
 </body>
 </html>
