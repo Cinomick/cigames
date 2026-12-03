@@ -3506,8 +3506,11 @@
 
   function friendlyError(err){
     var code = (err && err.code) || '';
+    var rawMsg = (err && err.message) || '';
     if(code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return '';
-    if(code === 'auth/popup-blocked') return 'Tarayıcı giriş penceresini engelledi, açılır pencereye izin verip tekrar dene.';
+    if(code === 'auth/popup-blocked') return 'Tarayıcı giriş penceresini engelledi. Açılır pencereye izin verip tekrar dene, telefondaysan sayfayı Safari veya Chrome’da açıp dene.';
+    if(code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') return 'Bu tarayıcıda giriş penceresi açılamıyor. Sayfayı uygulama içi tarayıcıda değil, Safari veya Chrome’da açıp tekrar dene.';
+    if(code === 'auth/missing-initial-state' || /missing initial state/i.test(rawMsg)) return 'Telefonda yönlendirmeli giriş tarayıcı tarafından engellendiği için bu yol kapatıldı. Sayfayı yenileyip tekrar dene, giriş artık açılır pencereyle yapılacak.';
     if(code === 'auth/unauthorized-domain') return 'Bu sitenin adresi Firebase’de yetkili alan adları listesinde yok. Firebase Console → Authentication → Settings → Authorized domains kısmına bu sitenin adresini eklemek gerekiyor.';
     if(code === 'auth/operation-not-allowed') return 'Google ile giriş Firebase’de henüz açılmamış. Firebase Console → Authentication → Sign-in method kısmından Google sağlayıcısını etkinleştirmek gerekiyor.';
     if(code === 'auth/network-request-failed') return 'Ağ hatası oldu, internetini kontrol edip tekrar dene.';
@@ -3521,20 +3524,16 @@
     signInBtn.disabled = true;
     var provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
+    // ÖNEMLİ: signInWithRedirect burada bilerek kullanılmıyor.
+    // Telefonda (özellikle iPhone Safari ve uygulama içi tarayıcılarda)
+    // tarayıcı depolaması bölündüğü için yönlendirmeli giriş, Firebase’in
+    // kendi sayfasında "missing initial state" hatasıyla ölü bir ekranda
+    // takılıyor ve kullanıcı geri dönemiyor. Açılır pencereyle giriş
+    // o depolamaya dayanmadığı için aynı hatayı vermiyor.
     auth.signInWithPopup(provider).then(function(){
+      signInBtn.disabled = false;
       setStatus('');
     }).catch(function(err){
-      var code = (err && err.code) || '';
-      // Pencere açılamıyorsa (özellikle uygulama içi tarayıcılarda) yönlendirmeli girişe düş
-      if(code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported'){
-        setStatus('Yönlendirme ile girişe geçiliyor…');
-        auth.signInWithRedirect(provider).catch(function(err2){
-          signInBtn.disabled = false;
-          setStatus('');
-          showError(friendlyError(err2));
-        });
-        return;
-      }
       signInBtn.disabled = false;
       setStatus('');
       var msg = friendlyError(err);
@@ -3557,7 +3556,21 @@
       signInBtn.disabled = true;
       return;
     }
-    // Yönlendirmeli girişten dönüşte hata olduysa göster
+    // Eski sürümden kalma yarım yönlendirmeli giriş varsa temizle:
+    // telefonda o yol "missing initial state" hatası veriyordu, artık
+    // kullanılmıyor ama tarayıcıda kalmış izi yeni girişi bozmasın.
+    try{
+      if(window.sessionStorage){
+        var staleKeys = [];
+        for(var si = 0; si < sessionStorage.length; si++){
+          var sk = sessionStorage.key(si);
+          if(sk && sk.toLowerCase().indexOf('firebase') !== -1) staleKeys.push(sk);
+        }
+        staleKeys.forEach(function(k){ try{ sessionStorage.removeItem(k); }catch(e){} });
+      }
+    }catch(e){ /* sessionStorage erişilemezse sessiz geç */ }
+    // Yönlendirmeli girişten dönüşte hata olduysa göster (artık başlatılmıyor,
+    // sadece eski bir yönlendirmeden dönenler için)
     if(auth.getRedirectResult){
       auth.getRedirectResult().catch(function(err){
         var msg = friendlyError(err);
