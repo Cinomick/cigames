@@ -290,7 +290,7 @@
   .g-hafiza .mgrid.c4{grid-template-columns:repeat(4,1fr)}
   .g-hafiza .mgrid.c5{grid-template-columns:repeat(5,1fr)}
   .g-hafiza .mcard{aspect-ratio:3/3.6;perspective:600px;background:none;border:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .g-hafiza .mcard .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .38s ease}
+  .g-hafiza .mcard .inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .38s ease}
   .g-hafiza .mcard.open .inner,.g-hafiza .mcard.done .inner{transform:rotateY(180deg)}
   .g-hafiza .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .g-hafiza .face.back{border:1.5px solid var(--line-strong);background:var(--card2);color:var(--muted);font-family:"Patrick Hand",sans-serif;font-size:clamp(18px,5vw,26px)}
@@ -790,6 +790,7 @@
         <button type="button" id="suEraseBtn">Sil<span class="t-sub">seçili hücreyi temizle</span></button>
         <button type="button" id="suNoteBtn" aria-pressed="false">Not modu<span class="t-sub">küçük aday sayılar yaz</span></button>
         <button type="button" id="suHintBtn">İpucu<span class="t-sub">bir sayıyı doğru yerleştirir</span></button>
+        <button type="button" id="suHighlightBtn" class="on" aria-pressed="true">Aynı sayıyı vurgula<span class="t-sub">kapatırsan kâğıttaki gibi oynarsın</span></button>
       </div>
 
       <div class="controls">
@@ -804,7 +805,7 @@
         <div class="verdict" id="suVerdict" hidden></div>
       </section>
 
-      <p class="hint" id="suHintSolo">not: önce bir hücre seç, sonra alttan sayı dokun. Yanlış sayı kırmızı olur ve hata sayılır. Klavyede rakamlar, ok tuşları ve N (not modu) çalışır.</p>
+      <p class="hint" id="suHintSolo">not: önce bir hücre seç, sonra alttan sayı dokun. Yanlış sayı kırmızı olur ve hata sayılır. "Aynı sayıyı vurgula"yı kapatırsan seçtiğin sayının diğerleri ve satır/sütun parlamaz, kâğıttaki gibi oynarsın. Klavyede rakamlar, ok tuşları ve N (not modu) çalışır.</p>
       <p class="hint" id="suHintRace" hidden>not: bulmaca ve başlangıç ikinize de aynı anda gelir. ilerleme doğru doldurduğun hücre sayısına göre sayılır, arkadaşının ilerlemesi yukarıda görünür.</p>
     </div>
   </section>
@@ -2438,13 +2439,14 @@
   var banner = document.getElementById('suBanner');
   var bannerText = document.getElementById('suText');
   var noteBtn = document.getElementById('suNoteBtn');
+  var highlightBtn = document.getElementById('suHighlightBtn');
   var bestLine = document.getElementById('suBestLine');
   var bestVal = document.getElementById('suBestVal');
 
   var GIVENS = { kolay: 42, orta: 33, zor: 27 };
   var diff = 'kolay';
   var solution = [], puzzle = [], given = [], notes = [];
-  var sel = -1, noteMode = false, mistakes = 0, hints = 0, finished = false;
+  var sel = -1, noteMode = false, highlightOn = true, mistakes = 0, hints = 0, finished = false;
   var seconds = 0, timer = null, started = false;
   var best = {};
 
@@ -2990,7 +2992,7 @@
       var cell = cells[i];
       if(puzzle[i] !== 0) filled++;
       cell.classList.remove('rel','same','sel','err');
-      if(sel >= 0 && i !== sel){
+      if(highlightOn && sel >= 0 && i !== sel){
         var sr = Math.floor(sel/9), sc = sel%9, r = Math.floor(i/9), c = i%9;
         if(r===sr || c===sc || (Math.floor(r/3)===Math.floor(sr/3) && Math.floor(c/3)===Math.floor(sc/3))) cell.classList.add('rel');
         if(selVal !== 0 && puzzle[i] === selVal) cell.classList.add('same');
@@ -3193,6 +3195,12 @@
     noteMode = !noteMode;
     noteBtn.classList.toggle('on', noteMode);
     noteBtn.setAttribute('aria-pressed', noteMode ? 'true' : 'false');
+  });
+  highlightBtn.addEventListener('click', function(){
+    highlightOn = !highlightOn;
+    highlightBtn.classList.toggle('on', highlightOn);
+    highlightBtn.setAttribute('aria-pressed', highlightOn ? 'true' : 'false');
+    render();
   });
   document.addEventListener('keydown', function(e){
     if(document.getElementById('view-sudoku').hidden) return;
