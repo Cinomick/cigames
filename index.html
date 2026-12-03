@@ -359,6 +359,61 @@
   .g-sudoku .hint{font-family:"Caveat",cursive;color:var(--muted);font-size:19px;margin-top:16px;line-height:1.35}
   @media (prefers-reduced-motion: reduce){ .g-sudoku .scell.shake{animation:none} }
   @media (max-width:380px){ .g-sudoku h1{font-size:28px} .g-sudoku .board-card{padding:9px} .g-sudoku .pad{gap:4px} .g-sudoku .hud{gap:11px} }
+
+  /* ============ CANLI YARIŞ (hafıza + sudoku, Schulte ile aynı düzen) ============ */
+  .g-hafiza .modes, .g-sudoku .modes{display:flex;margin:0 0 14px;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--card)}
+  .g-hafiza .modes button, .g-sudoku .modes button{flex:1;border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:600;padding:9px 10px;min-height:42px;font-family:inherit;cursor:pointer}
+  .g-hafiza .modes button + button, .g-sudoku .modes button + button{border-left:1px solid var(--line)}
+  .g-hafiza .modes button.active, .g-sudoku .modes button.active{background:var(--text);color:var(--card)}
+  .g-hafiza .name-box, .g-sudoku .name-box{margin:0 0 18px}
+  .g-hafiza .name-box label, .g-sudoku .name-box label{display:block;font-family:"Patrick Hand",sans-serif;font-size:17px;margin-bottom:6px}
+  .g-hafiza .name-box input, .g-sudoku .name-box input{width:100%;border:none;border-bottom:2px solid var(--line-strong);background:transparent;color:var(--text);border-radius:0;padding:8px 2px;font-size:17px;font-weight:500;outline:none;font-family:inherit}
+  .g-hafiza .name-box input:focus, .g-sudoku .name-box input:focus{border-bottom-color:var(--accent)}
+  .g-hafiza .name-box input::placeholder, .g-sudoku .name-box input::placeholder{color:var(--muted);font-weight:400}
+  .g-hafiza .name-box .name-hint, .g-sudoku .name-box .name-hint{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+  .g-hafiza .race, .g-sudoku .race{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+  .g-hafiza .race h2, .g-sudoku .race h2{font-family:"Patrick Hand",sans-serif;margin:0 0 6px;font-size:20px;font-weight:400}
+  .g-hafiza .race p, .g-sudoku .race p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+  .g-hafiza .fb-status, .g-sudoku .fb-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0;margin:0 0 14px}
+  .g-hafiza .fb-status .dot, .g-sudoku .fb-status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .g-hafiza .fb-status.on .dot, .g-sudoku .fb-status.on .dot{background:var(--green)}
+  .g-hafiza .fb-status.err .dot, .g-sudoku .fb-status.err .dot{background:var(--accent)}
+  .g-hafiza .fb-status.err, .g-sudoku .fb-status.err{color:var(--accent)}
+  .g-hafiza .code-row, .g-sudoku .code-row{display:flex;gap:8px}
+  .g-hafiza .code-row input, .g-sudoku .code-row input{flex:1;min-width:0;border:1px solid var(--line-strong);background:var(--card);color:var(--text);border-radius:6px;padding:9px 10px;font-size:19px;font-family:"Patrick Hand",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;outline:none}
+  .g-hafiza .code-row input:focus, .g-sudoku .code-row input:focus{border-color:var(--accent)}
+  .g-hafiza .btn.small, .g-sudoku .btn.small{padding:9px 18px;font-size:15px}
+  .g-hafiza .btn.ghost2, .g-sudoku .btn.ghost2{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .g-hafiza .btn.wide, .g-sudoku .btn.wide{width:100%;margin-top:10px}
+  .g-hafiza .btn:disabled, .g-sudoku .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .g-hafiza .room-code, .g-sudoku .room-code{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;margin:14px 0 10px;background:var(--card2)}
+  .g-hafiza .room-code label, .g-sudoku .room-code label{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+  .g-hafiza .room-code b, .g-sudoku .room-code b{display:block;font-family:"Patrick Hand",sans-serif;font-size:34px;letter-spacing:.22em;font-weight:400;line-height:1.15}
+  .g-hafiza .you-are, .g-sudoku .you-are{font-size:15px;margin:0 0 10px}
+  .g-hafiza .you-are span, .g-sudoku .you-are span{font-family:"Patrick Hand",sans-serif;color:var(--accent);font-size:17px}
+  .g-hafiza .players, .g-sudoku .players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .g-hafiza .player-card, .g-sudoku .player-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+  .g-hafiza .player-card.me, .g-sudoku .player-card.me{border:1.5px solid var(--line-strong)}
+  .g-hafiza .player-card .pname, .g-sudoku .player-card .pname{display:block;font-family:"Patrick Hand",sans-serif;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-hafiza .player-card .pstat, .g-sudoku .player-card .pstat{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+  .g-hafiza .player-card.done, .g-sudoku .player-card.done{border-color:var(--green);background:var(--green-soft)}
+  .g-hafiza .room-status, .g-sudoku .room-status{font-size:14px;color:var(--muted);margin:0 0 4px;line-height:1.5}
+  .g-hafiza .sync-note, .g-sudoku .sync-note{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+  .g-hafiza .notice, .g-sudoku .notice{border:1.5px solid var(--accent);color:var(--accent);border-radius:6px;background:var(--accent-soft);padding:11px 12px;text-align:center;font-family:"Patrick Hand",sans-serif;font-size:18px;line-height:1.3;margin-bottom:14px}
+  .g-hafiza .live-progress, .g-sudoku .live-progress{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:14px}
+  .g-hafiza .lp-row, .g-sudoku .lp-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .g-hafiza .lp-row .lp-name, .g-sudoku .lp-row .lp-name{width:96px;flex:none;font-family:"Patrick Hand",sans-serif;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-hafiza .lp-row .lp-track, .g-sudoku .lp-row .lp-track{flex:1;background:var(--card2);height:7px;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .g-hafiza .lp-row .lp-fill, .g-sudoku .lp-row .lp-fill{height:100%;width:0%;background:var(--accent);transition:width .2s;display:block}
+  .g-hafiza .lp-row.opp .lp-fill, .g-sudoku .lp-row.opp .lp-fill{background:var(--green)}
+  .g-hafiza .lp-row .lp-count, .g-sudoku .lp-row .lp-count{width:64px;flex:none;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+  .g-hafiza .compare, .g-sudoku .compare{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:16px;margin-top:16px}
+  .g-hafiza .compare h2, .g-sudoku .compare h2{font-family:"Patrick Hand",sans-serif;margin:0 0 10px;font-size:20px;font-weight:400}
+  .g-hafiza .myresult, .g-sudoku .myresult{border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px;line-height:1.5}
+  .g-hafiza .myresult:last-of-type, .g-sudoku .myresult:last-of-type{border-bottom:none}
+  .g-hafiza .verdict, .g-sudoku .verdict{margin-top:12px;font-family:"Patrick Hand",sans-serif;font-size:19px;line-height:1.35;background:var(--accent-soft);border-radius:6px;padding:12px}
+  .g-hafiza .banner .big.count, .g-sudoku .banner .big.count{font-size:64px;color:var(--accent);line-height:1}
+  @media (max-width:380px){ .g-hafiza .room-code b, .g-sudoku .room-code b{font-size:30px} .g-hafiza .lp-row .lp-name, .g-sudoku .lp-row .lp-name{width:70px} }
 </style>
 </head>
 <body>
@@ -392,7 +447,7 @@
         </div>
         <h3>Akılda Tutma</h3>
         <p>Kartları çevir, aynı sembolü bulan çiftleri eşleştir. Az hamlede ve hızlı bitirmeye çalış — hafızanı çalıştıran klasik eşleştirme oyunu.</p>
-        <p class="meta"><b>Tek kişilik</b> · üç zorluk: 6, 8 veya 10 çift kart</p>
+        <p class="meta"><b>Tek kişilik</b> + arkadaşınla <b>canlı yarış</b> (oda koduyla, aynı kartlar) · üç zorluk: 6, 8 veya 10 çift</p>
         <button class="play-btn" type="button" data-open="hafiza">Oyna</button>
       </article>
 
@@ -402,7 +457,7 @@
         </div>
         <h3>Sudoku</h3>
         <p>Her satır, sütun ve 3×3 kutu 1'den 9'a kadar sayıları birer kez içersin. Not modu ve ipucuyla gerçek sudoku keyfi.</p>
-        <p class="meta"><b>Tek kişilik</b> · kolay, orta ve zor — her oyun yeni bulmaca</p>
+        <p class="meta"><b>Tek kişilik</b> + arkadaşınla <b>canlı yarış</b> (oda koduyla, aynı bulmaca) · kolay, orta ve zor</p>
         <button class="play-btn" type="button" data-open="sudoku">Oyna</button>
       </article>
     </div>
@@ -540,6 +595,64 @@
         <p class="sub">Kartları çevir, çiftleri eşleştir. Hepsini en az hamlede bul.</p>
       </header>
 
+      <div class="modes" role="tablist" aria-label="Oyun modu">
+        <button type="button" id="hModeSolo" class="active">Tek Kişilik</button>
+        <button type="button" id="hModeRace">Canlı Yarış</button>
+      </div>
+
+      <div class="name-box">
+        <label for="hNameInput">İsmin</label>
+        <input id="hNameInput" type="text" maxlength="20" placeholder="İsmini yaz" autocomplete="name" autocapitalize="words" spellcheck="false" />
+        <span class="name-hint">Boş bırakırsan "Oyuncu 1 / Oyuncu 2" yazar. Yarışta arkadaşın da kendi ismini kendi telefonundan yazar.</span>
+      </div>
+
+      <section class="race" id="hRacePanel" hidden>
+        <h2>Arkadaşınla canlı yarış</h2>
+        <p>İkiniz de sayfayı açıp isminizi yazın, sonra aynı oda kodunu girin. İlk giren Oyuncu 1, ikinci giren Oyuncu 2 olur. Biriniz Başlat'a basınca ikiniz de aynı anda, aynı kartlarla başlarsınız. Kim kaç çift buldu canlı görünür, bitirme süreleriniz karşılaştırılır.</p>
+        <p class="fb-status" id="hFbStatus"><span class="dot"></span><span id="hFbStatusText">Canlı bağlantı kuruluyor</span></p>
+        <div class="code-row">
+          <input id="hCodeInput" type="text" maxlength="6" placeholder="ODA KODU" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Oda kodu" />
+          <button class="btn small" id="hJoinBtn" type="button">Gir</button>
+        </div>
+        <button class="btn ghost2 wide" id="hGenBtn" type="button">Yeni kod oluştur</button>
+        <div class="room" id="hRoomBox" hidden>
+          <div class="room-code">
+            <label>Oda kodunuz</label>
+            <b id="hRoomCodeVal">––––</b>
+          </div>
+          <p class="you-are">Sen <span id="hYouAreVal">—</span></p>
+          <div class="players">
+            <div class="player-card" id="hP1Card">
+              <span class="pname" id="hP1Name">Oyuncu 1</span>
+              <span class="pstat" id="hP1Stat">Bekleniyor</span>
+            </div>
+            <div class="player-card" id="hP2Card">
+              <span class="pname" id="hP2Name">Oyuncu 2</span>
+              <span class="pstat" id="hP2Stat">Bekleniyor</span>
+            </div>
+          </div>
+          <p class="room-status" id="hRoomStatus">Odaya giriliyor</p>
+          <button class="btn wide" id="hLiveStartBtn" type="button" style="margin-top:6px" disabled>Başlat — ikiniz de aynı anda başlarsınız</button>
+          <button class="btn ghost2 wide" id="hLeaveBtn" type="button">Odadan ayrıl</button>
+          <p class="sync-note" id="hSyncNote" hidden></p>
+        </div>
+      </section>
+
+      <div class="notice" id="hLiveNotice" hidden></div>
+
+      <div class="live-progress" id="hLiveProgress" hidden aria-label="Canlı ilerleme">
+        <div class="lp-row me">
+          <span class="lp-name" id="hMyLpName">Oyuncu 1</span>
+          <span class="lp-track"><span class="lp-fill" id="hMyFill"></span></span>
+          <span class="lp-count" id="hMyCount">0 / 8</span>
+        </div>
+        <div class="lp-row opp">
+          <span class="lp-name" id="hOppLpName">Oyuncu 2</span>
+          <span class="lp-track"><span class="lp-fill" id="hOppFill"></span></span>
+          <span class="lp-count" id="hOppCount">0 / 8</span>
+        </div>
+      </div>
+
       <div class="seg" role="group" aria-label="Zorluk">
         <button type="button" data-hdiff="6">Kolay · 6 çift</button>
         <button type="button" data-hdiff="8" class="active">Normal · 8 çift</button>
@@ -565,8 +678,16 @@
         <button class="btn ghost" id="hRestartBtn" type="button" style="background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none">Yeniden karıştır</button>
       </div>
 
+      <section class="compare" id="hLiveResult" hidden>
+        <h2>Yarış sonucu</h2>
+        <div class="myresult" id="hMyResult"></div>
+        <div class="myresult" id="hOppResult"></div>
+        <div class="verdict" id="hVerdict" hidden></div>
+      </section>
+
       <p class="best" id="hBestLine" hidden>Bu zorlukta bu oturumdaki en iyin <strong id="hBestVal"></strong></p>
-      <p class="hint">not: eşleşen çiftler açık kalır, yanlış çiftler bir saniye sonra kapanır — o arada yerlerini aklında tut.</p>
+      <p class="hint" id="hHintSolo">not: eşleşen çiftler açık kalır, yanlış çiftler bir saniye sonra kapanır — o arada yerlerini aklında tut.</p>
+      <p class="hint" id="hHintRace" hidden>not: kartlar ve başlangıç ikinize de aynı anda gelir. arkadaşının kaç çift bulduğu yukarıda canlı görünür.</p>
     </div>
   </section>
 
@@ -582,6 +703,64 @@
         <h1>Su<span>doku</span></h1>
         <p class="sub">Her satır, sütun ve 3×3 kutu 1'den 9'a kadar sayıları birer kez içersin.</p>
       </header>
+
+      <div class="modes" role="tablist" aria-label="Oyun modu">
+        <button type="button" id="suModeSolo" class="active">Tek Kişilik</button>
+        <button type="button" id="suModeRace">Canlı Yarış</button>
+      </div>
+
+      <div class="name-box">
+        <label for="suNameInput">İsmin</label>
+        <input id="suNameInput" type="text" maxlength="20" placeholder="İsmini yaz" autocomplete="name" autocapitalize="words" spellcheck="false" />
+        <span class="name-hint">Boş bırakırsan "Oyuncu 1 / Oyuncu 2" yazar. Yarışta arkadaşın da kendi ismini kendi telefonundan yazar.</span>
+      </div>
+
+      <section class="race" id="suRacePanel" hidden>
+        <h2>Arkadaşınla canlı yarış</h2>
+        <p>İkiniz de sayfayı açıp isminizi yazın, sonra aynı oda kodunu girin. İlk giren Oyuncu 1, ikinci giren Oyuncu 2 olur. Biriniz Başlat'a basınca ikiniz de aynı anda, aynı sudoku bulmacasıyla başlarsınız. Kim kaç hücreyi doğru doldurdu canlı görünür, bitirme süreleriniz karşılaştırılır.</p>
+        <p class="fb-status" id="suFbStatus"><span class="dot"></span><span id="suFbStatusText">Canlı bağlantı kuruluyor</span></p>
+        <div class="code-row">
+          <input id="suCodeInput" type="text" maxlength="6" placeholder="ODA KODU" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Oda kodu" />
+          <button class="btn small" id="suJoinBtn" type="button">Gir</button>
+        </div>
+        <button class="btn ghost2 wide" id="suGenBtn" type="button">Yeni kod oluştur</button>
+        <div class="room" id="suRoomBox" hidden>
+          <div class="room-code">
+            <label>Oda kodunuz</label>
+            <b id="suRoomCodeVal">––––</b>
+          </div>
+          <p class="you-are">Sen <span id="suYouAreVal">—</span></p>
+          <div class="players">
+            <div class="player-card" id="suP1Card">
+              <span class="pname" id="suP1Name">Oyuncu 1</span>
+              <span class="pstat" id="suP1Stat">Bekleniyor</span>
+            </div>
+            <div class="player-card" id="suP2Card">
+              <span class="pname" id="suP2Name">Oyuncu 2</span>
+              <span class="pstat" id="suP2Stat">Bekleniyor</span>
+            </div>
+          </div>
+          <p class="room-status" id="suRoomStatus">Odaya giriliyor</p>
+          <button class="btn wide" id="suLiveStartBtn" type="button" style="margin-top:6px" disabled>Başlat — ikiniz de aynı anda başlarsınız</button>
+          <button class="btn ghost2 wide" id="suLeaveBtn" type="button">Odadan ayrıl</button>
+          <p class="sync-note" id="suSyncNote" hidden></p>
+        </div>
+      </section>
+
+      <div class="notice" id="suLiveNotice" hidden></div>
+
+      <div class="live-progress" id="suLiveProgress" hidden aria-label="Canlı ilerleme">
+        <div class="lp-row me">
+          <span class="lp-name" id="suMyLpName">Oyuncu 1</span>
+          <span class="lp-track"><span class="lp-fill" id="suMyFill"></span></span>
+          <span class="lp-count" id="suMyCount">0 / 81</span>
+        </div>
+        <div class="lp-row opp">
+          <span class="lp-name" id="suOppLpName">Oyuncu 2</span>
+          <span class="lp-track"><span class="lp-fill" id="suOppFill"></span></span>
+          <span class="lp-count" id="suOppCount">0 / 81</span>
+        </div>
+      </div>
 
       <div class="seg" role="group" aria-label="Zorluk">
         <button type="button" data-sdiff="kolay" class="active">Kolay</button>
@@ -618,7 +797,15 @@
       </div>
 
       <p class="best" id="suBestLine" hidden style="margin-top:10px;font-size:14px;color:var(--muted)">Bu zorlukta bu oturumdaki en iyin <strong id="suBestVal" style="color:var(--text);font-family:'Patrick Hand',sans-serif;font-weight:400"></strong></p>
-      <p class="hint">not: önce bir hücre seç, sonra alttan sayı dokun. Yanlış sayı kırmızı olur ve hata sayılır. Klavyede rakamlar, ok tuşları ve N (not modu) çalışır.</p>
+      <section class="compare" id="suLiveResult" hidden>
+        <h2>Yarış sonucu</h2>
+        <div class="myresult" id="suMyResult"></div>
+        <div class="myresult" id="suOppResult"></div>
+        <div class="verdict" id="suVerdict" hidden></div>
+      </section>
+
+      <p class="hint" id="suHintSolo">not: önce bir hücre seç, sonra alttan sayı dokun. Yanlış sayı kırmızı olur ve hata sayılır. Klavyede rakamlar, ok tuşları ve N (not modu) çalışır.</p>
+      <p class="hint" id="suHintRace" hidden>not: bulmaca ve başlangıç ikinize de aynı anda gelir. ilerleme doğru doldurduğun hücre sayısına göre sayılır, arkadaşının ilerlemesi yukarıda görünür.</p>
     </div>
   </section>
 </div>
@@ -1603,6 +1790,462 @@
   var seconds = 0, timer = null;
   var best = {}; // pairCount -> {moves, seconds}
 
+  /* ---------- canlı yarış (Schulte ile aynı Firebase, odalar rooms/hafiza-KOD altında) ---------- */
+  var hModeBtnSolo = document.getElementById('hModeSolo');
+  var hModeBtnRace = document.getElementById('hModeRace');
+  var hNameInput = document.getElementById('hNameInput');
+  var hRacePanel = document.getElementById('hRacePanel');
+  var hFbStatus = document.getElementById('hFbStatus');
+  var hFbStatusText = document.getElementById('hFbStatusText');
+  var hCodeInput = document.getElementById('hCodeInput');
+  var hRoomBox = document.getElementById('hRoomBox');
+  var hRoomCodeVal = document.getElementById('hRoomCodeVal');
+  var hYouAreVal = document.getElementById('hYouAreVal');
+  var hP1Card = document.getElementById('hP1Card');
+  var hP2Card = document.getElementById('hP2Card');
+  var hP1NameEl = document.getElementById('hP1Name');
+  var hP2NameEl = document.getElementById('hP2Name');
+  var hP1Stat = document.getElementById('hP1Stat');
+  var hP2Stat = document.getElementById('hP2Stat');
+  var hRoomStatus = document.getElementById('hRoomStatus');
+  var hLiveStartBtn = document.getElementById('hLiveStartBtn');
+  var hSyncNote = document.getElementById('hSyncNote');
+  var hLiveNotice = document.getElementById('hLiveNotice');
+  var hLiveProgress = document.getElementById('hLiveProgress');
+  var hMyFill = document.getElementById('hMyFill');
+  var hMyCount = document.getElementById('hMyCount');
+  var hOppFill = document.getElementById('hOppFill');
+  var hOppCount = document.getElementById('hOppCount');
+  var hMyLpName = document.getElementById('hMyLpName');
+  var hOppLpName = document.getElementById('hOppLpName');
+  var hLiveResult = document.getElementById('hLiveResult');
+  var hMyResult = document.getElementById('hMyResult');
+  var hOppResult = document.getElementById('hOppResult');
+  var hVerdict = document.getElementById('hVerdict');
+  var hHintSolo = document.getElementById('hHintSolo');
+  var hHintRace = document.getElementById('hHintRace');
+
+  var hMode = 'solo'; // 'solo' | 'race'
+  var hDb = null, hFbReady = false, hFbError = false, hOffset = 0;
+  var hRaceCode = '', hRoomRef = null, hMySlot = null, hOppSlot = null, hRoomData = null;
+  var hStartedFor = null, hNotifiedFor = null, hMyDone = false;
+  var hRaceActive = false, hCounting = false, hCountTimer = null, hStartStamp = 0;
+  var hRacePairs = 8;
+  var H_FB_CONFIG = {
+    apiKey: "AIzaSyAz5gWpPMH1yTSpebY1uQhMtSDVU_eKqQk",
+    authDomain: "schulte-yarisi.firebaseapp.com",
+    databaseURL: "https://schulte-yarisi-default-rtdb.firebaseio.com",
+    projectId: "schulte-yarisi",
+    storageBucket: "schulte-yarisi.firebasestorage.app",
+    messagingSenderId: "295190959471",
+    appId: "1:295190959471:web:54e743a4acac990bd2849a"
+  };
+  function hNow(){ return Date.now() + hOffset; }
+  function hFmtT(x){ return Number(x).toFixed(1).replace('.', ','); }
+  function hSetFb(state, text){
+    hFbStatus.classList.toggle('on', state === 'on');
+    hFbStatus.classList.toggle('err', state === 'err');
+    hFbStatusText.textContent = text;
+  }
+  function hInitFb(){
+    if(hFbReady) return true;
+    if(hFbError) return false;
+    if(typeof firebase === 'undefined'){
+      hFbError = true;
+      hSetFb('err', 'Canlı bağlantı yüklenemedi internetini kontrol edip sayfayı yenile');
+      return false;
+    }
+    try{
+      if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(H_FB_CONFIG);
+      hDb = firebase.database();
+      hDb.ref('.info/serverTimeOffset').on('value', function(s){ hOffset = s.val() || 0; });
+      hDb.ref('.info/connected').on('value', function(s){
+        if(s.val() === true) hSetFb('on', 'Canlı sunucuya bağlı');
+        else hSetFb('', 'Canlı sunucuya bağlanıyor');
+      });
+      hFbReady = true;
+      return true;
+    }catch(e){
+      hFbError = true;
+      hSetFb('err', 'Canlı bağlantı kurulamadı');
+      return false;
+    }
+  }
+  function hEnteredName(){ return (hNameInput.value || '').trim().replace(/\s+/g, ' ').slice(0, 20); }
+  function hFallback(slot){ return slot === 'p2' ? 'Oyuncu 2' : 'Oyuncu 1'; }
+  function hMyName(){
+    var n = hEnteredName();
+    if(n) return n;
+    if(hMode === 'race' && hMySlot) return hFallback(hMySlot);
+    return 'Oyuncu 1';
+  }
+  function hNameFor(slot, p){
+    if(p && p.name && String(p.name).trim()) return String(p.name).trim().replace(/\s+/g, ' ').slice(0, 20);
+    if(slot && slot === hMySlot){ var en = hEnteredName(); if(en) return en; }
+    return hFallback(slot);
+  }
+  function hOppName(){
+    if(!hOppSlot) return 'Oyuncu 2';
+    var players = (hRoomData && hRoomData.players) || {};
+    return hNameFor(hOppSlot, players[hOppSlot]);
+  }
+  function hRefreshNames(){
+    if(hMyLpName) hMyLpName.textContent = hMyName();
+    if(hOppLpName) hOppLpName.textContent = hOppName();
+    if(hMySlot) hYouAreVal.textContent = hMyName();
+    if(hRoomData){
+      var players = hRoomData.players || {};
+      if(hP1NameEl) hP1NameEl.textContent = hNameFor('p1', players.p1);
+      if(hP2NameEl) hP2NameEl.textContent = hNameFor('p2', players.p2);
+    }
+  }
+  function hSyncName(){
+    if(hMode === 'race' && hRoomRef && hMySlot){
+      try{ hRoomRef.child('players/' + hMySlot + '/name').set(hEnteredName()); }catch(e){}
+    }
+  }
+  function hCleanCode(raw){ return (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+  function hPlayerText(p){
+    if(!p) return 'Bekleniyor';
+    var tot = p.total || hRacePairs;
+    if(p.done) return 'Bitirdi — ' + hFmtT(p.used || 0) + ' sn, ' + (p.moves || 0) + ' hamle';
+    return 'Oyunda ' + (p.found || 0) + ' / ' + tot + ' çift buldu';
+  }
+  function hResultText(label, p){
+    if(!p) return label + ' henüz yok';
+    var tot = p.total || hRacePairs;
+    if(!p.done) return label + ' henüz bitirmedi ' + (p.found || 0) + ' / ' + tot + ' çiftte';
+    return label + ' ' + tot + ' çifti ' + hFmtT(p.used || 0) + ' saniyede, ' + (p.moves || 0) + ' hamlede bitirdi';
+  }
+  function hPushProgress(){
+    if(hMode === 'race' && hRoomRef && hMySlot){
+      try{ hRoomRef.child('players/' + hMySlot).update({ found: found, moves: moves, total: pairCount }); }catch(e){}
+    }
+    if(hMode === 'race' && hMySlot){
+      hMyFill.style.width = (pairCount ? found / pairCount * 100 : 0) + '%';
+      hMyCount.textContent = found + ' / ' + pairCount;
+    }
+  }
+  function hStopCount(){
+    if(hCountTimer){ clearInterval(hCountTimer); hCountTimer = null; }
+    hCounting = false;
+  }
+  function hDetach(){
+    if(hRoomRef){
+      try{ hRoomRef.off(); }catch(e){}
+      if(hMySlot){
+        try{
+          hRoomRef.child('players/' + hMySlot).onDisconnect().cancel();
+          hRoomRef.child('players/' + hMySlot).remove();
+        }catch(e){}
+      }
+    }
+    hRoomRef = null; hMySlot = null; hOppSlot = null; hRoomData = null;
+    hStartedFor = null; hNotifiedFor = null; hMyDone = false; hRaceActive = false;
+  }
+  function hJoinRoom(code){
+    if(!hInitFb()){
+      hRoomBox.hidden = false;
+      hRoomCodeVal.textContent = code;
+      hRoomStatus.textContent = 'Canlı bağlantı yok tek kişilik mod çalışıyor ama yarış için internet bağlantısı lazım';
+      return;
+    }
+    hDetach();
+    hRaceCode = code;
+    hRoomBox.hidden = false;
+    hRoomCodeVal.textContent = code;
+    hYouAreVal.textContent = '…';
+    hRoomStatus.textContent = 'Odaya giriliyor';
+    hLiveStartBtn.disabled = true;
+    hSyncNote.hidden = true;
+    var ref = hDb.ref('rooms/hafiza-' + code);
+    var playerData = { name: hEnteredName(), found: 0, moves: 0, total: pairCount, done: false, used: null, joinedAt: hNow() };
+    var claimed = null;
+    ref.transaction(function(current){
+      if(current === null){
+        claimed = 'p1';
+        var room = { status: 'waiting', createdAt: hNow(), players: {} };
+        room.players.p1 = playerData;
+        return room;
+      }
+      var players = current.players || {};
+      if(!players.p1) claimed = 'p1';
+      else if(!players.p2) claimed = 'p2';
+      else return;
+      players[claimed] = playerData;
+      current.players = players;
+      if(current.status === 'finished') current.status = 'waiting';
+      return current;
+    }).then(function(result){
+      if(!result || !result.committed || !claimed){
+        hRoomStatus.textContent = 'Bu oda dolu iki oyuncu zaten var başka bir kod deneyin';
+        hYouAreVal.textContent = 'giremedin';
+        return;
+      }
+      var snapVal = result.snapshot ? result.snapshot.val() : null;
+      var snapPlayers = (snapVal && snapVal.players) || {};
+      if(!snapPlayers[claimed]){
+        hRoomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
+        hSetFb('err', 'Canlı sunucuya yazılamadı');
+        return;
+      }
+      hMySlot = claimed;
+      hOppSlot = (hMySlot === 'p1') ? 'p2' : 'p1';
+      hRoomRef = ref;
+      hYouAreVal.textContent = hMyName();
+      hRefreshNames();
+      try{ ref.child('players/' + hMySlot).onDisconnect().remove(); }catch(e){}
+      ref.on('value', hOnRoom, function(){
+        hSetFb('err', 'Oda dinlenemedi veritabanı izni hatası');
+        hRoomStatus.textContent = 'Bağlantı hatası oldu sayfayı yenileyip tekrar dene';
+      });
+      stopTimer(); hStopCount();
+      seconds = 0; moves = 0; found = 0; started = false; finished = false; hRaceActive = false;
+      timeEl.textContent = '0:00'; movesEl.textContent = '0'; pairsEl.textContent = '0 / ' + pairCount;
+      banner.hidden = false;
+      titleEl.textContent = 'Odaya girdin';
+      textEl.textContent = 'Arkadaşın da aynı kodu girince Başlat aktif olur biriniz basınca ikiniz de aynı anda aynı kartlarla başlarsınız';
+      startBtn.textContent = 'Başlat';
+    }).catch(function(){
+      hRoomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
+      hSetFb('err', 'Canlı sunucuya yazılamadı');
+    });
+  }
+  function hOnRoom(snap){
+    var data = snap.val();
+    if(!data){
+      hRoomData = null;
+      hRoomStatus.textContent = 'Oda kapandı yeni kod oluşturup tekrar girin';
+      return;
+    }
+    hRoomData = data;
+    var players = data.players || {};
+    var p1 = players.p1 || null, p2 = players.p2 || null;
+    var me = hMySlot ? players[hMySlot] : null;
+    var opp = hOppSlot ? players[hOppSlot] : null;
+    hP1Stat.textContent = hPlayerText(p1);
+    hP2Stat.textContent = hPlayerText(p2);
+    hRefreshNames();
+    hP1Card.classList.toggle('me', hMySlot === 'p1');
+    hP2Card.classList.toggle('me', hMySlot === 'p2');
+    hP1Card.classList.toggle('done', !!(p1 && p1.done));
+    hP2Card.classList.toggle('done', !!(p2 && p2.done));
+    var bothIn = !!(p1 && p2);
+    if(data.status === 'playing') hRoomStatus.textContent = 'Yarış sürüyor bol şans';
+    else if(!bothIn) hRoomStatus.textContent = 'Arkadaşının girmesi bekleniyor kodu ona gönder o da Canlı Yarış bölümünden aynı kodu girsin';
+    else hRoomStatus.textContent = 'İkiniz de odadasınız biriniz Başlat a basabilir';
+    hLiveStartBtn.disabled = !bothIn || data.status === 'playing';
+    hLiveStartBtn.textContent = (data.status === 'finished' || (p1 && p1.done) || (p2 && p2.done))
+      ? 'Tekrar yarış — ikiniz de aynı anda başlarsınız'
+      : 'Başlat — ikiniz de aynı anda başlarsınız';
+    if(hMode === 'race' && hMySlot){
+      hLiveProgress.hidden = false;
+      var tot = data.pairCount || pairCount;
+      var of = (opp && opp.found) || 0;
+      var mf = hRaceActive || hMyDone ? found : ((me && me.found) || 0);
+      hMyFill.style.width = (tot ? mf / tot * 100 : 0) + '%';
+      hMyCount.textContent = mf + ' / ' + tot;
+      hOppFill.style.width = (tot ? of / tot * 100 : 0) + '%';
+      hOppCount.textContent = of + ' / ' + tot;
+      if(hMyLpName) hMyLpName.textContent = hMyName();
+      if(hOppLpName) hOppLpName.textContent = hNameFor(hOppSlot, opp);
+    }
+    if(opp && opp.done && data.startAt){
+      hLiveNotice.hidden = false;
+      hLiveNotice.textContent = hNameFor(hOppSlot, opp) + ' ' + hFmtT(opp.used || 0) + ' saniyede bitirdi';
+      if(hNotifiedFor !== data.startAt){
+        hNotifiedFor = data.startAt;
+        if(navigator.vibrate){ try{ navigator.vibrate([60, 40, 60]); }catch(e){} }
+      }
+    }
+    if(data.status === 'playing' && data.startAt && hStartedFor !== data.startAt){
+      hStartedFor = data.startAt;
+      hNotifiedFor = null;
+      hMyDone = false;
+      hLiveNotice.hidden = true;
+      hLiveResult.hidden = true;
+      hVerdict.hidden = true;
+      hScheduleStart(data);
+    }
+    if(me && me.done) hShowResult();
+  }
+  function hScheduleStart(data){
+    stopTimer(); hStopCount();
+    hRaceActive = false; finished = false; started = false;
+    seconds = 0; moves = 0; found = 0; first = null; lock = false;
+    timeEl.textContent = '0:00'; movesEl.textContent = '0';
+    hRacePairs = data.pairCount || pairCount;
+    if(hRacePairs !== pairCount){
+      pairCount = hRacePairs;
+      colsClass = pairCount === 6 ? 'c3' : (pairCount === 10 ? 'c5' : 'c4');
+      document.querySelectorAll('[data-hdiff]').forEach(function(x){
+        x.classList.toggle('active', parseInt(x.getAttribute('data-hdiff'), 10) === pairCount);
+      });
+    }
+    pairsEl.textContent = '0 / ' + pairCount;
+    var deck = null;
+    if(data.deck){
+      deck = (Object.prototype.toString.call(data.deck) === '[object Array]') ? data.deck.slice() : Object.keys(data.deck).sort(function(a,b){ return a-b; }).map(function(k){ return data.deck[k]; });
+    }
+    buildDeck(deck);
+    banner.hidden = false;
+    titleEl.classList.add('count');
+    textEl.textContent = 'Aynı kartlar ikinizde de açılıyor hazır ol';
+    startBtn.hidden = true;
+    hCounting = true;
+    var startAt = data.startAt;
+    function tick(){
+      var remain = startAt - hNow();
+      if(remain <= 0){
+        hStopCount();
+        titleEl.classList.remove('count');
+        startBtn.hidden = false;
+        startBtn.textContent = 'Tekrar yarış';
+        banner.hidden = true;
+        hStartStamp = startAt - hOffset;
+        seconds = 0;
+        hRaceActive = true; started = true;
+        startTimer();
+        return;
+      }
+      titleEl.textContent = Math.ceil(remain / 1000);
+    }
+    tick();
+    hCountTimer = setInterval(tick, 100);
+  }
+  function hRequestStart(){
+    hSyncName();
+    if(!hRoomRef || !hMySlot){
+      hCodeInput.focus();
+      hRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var players = (hRoomData && hRoomData.players) || {};
+    if(!(players.p1 && players.p2)){
+      hSyncNote.hidden = false;
+      hSyncNote.textContent = 'Önce arkadaşının da aynı kodu girip odaya girmesini bekle';
+      return;
+    }
+    hSyncNote.hidden = true;
+    hLiveNotice.hidden = true;
+    hLiveResult.hidden = true;
+    var deck = shuffle(SYMBOLS.slice(0, pairCount).concat(SYMBOLS.slice(0, pairCount)));
+    var updates = {};
+    updates['status'] = 'playing';
+    updates['deck'] = deck;
+    updates['pairCount'] = pairCount;
+    updates['startAt'] = hNow() + 3500;
+    updates['players/p1/found'] = 0;
+    updates['players/p1/moves'] = 0;
+    updates['players/p1/total'] = pairCount;
+    updates['players/p1/done'] = false;
+    updates['players/p1/used'] = null;
+    updates['players/p2/found'] = 0;
+    updates['players/p2/moves'] = 0;
+    updates['players/p2/total'] = pairCount;
+    updates['players/p2/done'] = false;
+    updates['players/p2/used'] = null;
+    hRoomRef.update(updates).catch(function(){
+      hSyncNote.hidden = false;
+      hSyncNote.textContent = 'Başlatılamadı bağlantıyı kontrol edip tekrar dene';
+    });
+  }
+  function hShowResult(){
+    if(!hRoomData || !hMySlot) return;
+    var players = hRoomData.players || {};
+    var me = players[hMySlot], opp = players[hOppSlot];
+    if(!me || !me.done) return;
+    hLiveResult.hidden = false;
+    var myName = hNameFor(hMySlot, me), oppName = hNameFor(hOppSlot, opp);
+    hMyResult.textContent = hResultText(myName + ':', me);
+    hOppResult.textContent = hResultText(oppName + ':', opp);
+    if(opp && opp.done){
+      if(hRoomData.status !== 'finished' && hRoomRef){
+        try{ hRoomRef.update({ status: 'finished' }); }catch(e){}
+      }
+      var msg;
+      if(me.used == null || opp.used == null || Math.abs(me.used - opp.used) < 0.05){
+        msg = (me.moves === opp.moves)
+          ? 'Berabere ' + myName + ' ve ' + oppName + ' aynı süre ve hamlede bitirdiniz inanılmaz'
+          : ((me.moves < opp.moves ? myName : oppName) + ' kazandı ikiniz de bitirdiniz süreler çok yakın ama hamle farkı belirledi');
+      } else if(me.used < opp.used){
+        msg = myName + ' kazandı — ' + myName + ' ' + hFmtT(me.used) + ' sn, ' + oppName + ' ' + hFmtT(opp.used) + ' sn';
+      } else {
+        msg = oppName + ' kazandı — ' + oppName + ' ' + hFmtT(opp.used) + ' sn, ' + myName + ' ' + hFmtT(me.used) + ' sn bir dahaki sefere';
+      }
+      hVerdict.hidden = false;
+      hVerdict.textContent = msg;
+    } else {
+      hVerdict.hidden = false;
+      hVerdict.textContent = oppName + ' adlı oyuncunun bitirmesi bekleniyor bitirince sonuç buraya otomatik gelecek';
+    }
+  }
+  function hLeaveRoom(){
+    hDetach();
+    hStopCount();
+    hRaceCode = '';
+    hRoomBox.hidden = true;
+    hLiveProgress.hidden = true;
+    hLiveNotice.hidden = true;
+    hLiveResult.hidden = true;
+    hSyncNote.hidden = true;
+    stopTimer();
+    seconds = 0; moves = 0; found = 0; started = false; finished = false;
+    timeEl.textContent = '0:00'; movesEl.textContent = '0'; pairsEl.textContent = '0 / ' + pairCount;
+    banner.hidden = false;
+    titleEl.classList.remove('count');
+    startBtn.hidden = false;
+    titleEl.textContent = 'Önce oda kodu gir';
+    textEl.textContent = 'Yukarıdan bir kod oluştur ya da arkadaşının kodunu gir ilk giren Oyuncu 1 ikinci giren Oyuncu 2 olur';
+    startBtn.textContent = 'Başla';
+    if(hP1NameEl) hP1NameEl.textContent = 'Oyuncu 1';
+    if(hP2NameEl) hP2NameEl.textContent = 'Oyuncu 2';
+    buildDeck(null);
+  }
+  function hSetMode(m){
+    hMode = m;
+    stopTimer(); hStopCount();
+    hRaceActive = false; finished = false; started = false;
+    seconds = 0; moves = 0; found = 0; first = null; lock = false;
+    timeEl.textContent = '0:00'; movesEl.textContent = '0'; pairsEl.textContent = '0 / ' + pairCount;
+    hModeBtnSolo.classList.toggle('active', m === 'solo');
+    hModeBtnRace.classList.toggle('active', m === 'race');
+    hRacePanel.hidden = (m !== 'race');
+    hHintSolo.hidden = (m !== 'solo');
+    hHintRace.hidden = (m !== 'race');
+    hLiveProgress.hidden = (m !== 'race' || !hRoomRef);
+    titleEl.classList.remove('count');
+    startBtn.hidden = false;
+    if(m === 'solo'){
+      hLiveResult.hidden = true;
+      hLiveNotice.hidden = true;
+      banner.hidden = false;
+      titleEl.textContent = 'Kartlar karıştı';
+      textEl.textContent = 'Bir karta dokun, sonra aynısını bulmaya çalış. İlk kartı açınca süre başlar.';
+      startBtn.textContent = 'Karıştır ve başla';
+      buildDeck(null);
+      showBest();
+    } else {
+      bestLine.hidden = true;
+      hInitFb();
+      if(hRoomRef && hMySlot){
+        banner.hidden = false;
+        titleEl.textContent = 'Oda hazır';
+        textEl.textContent = 'Kod ' + hRaceCode + ' arkadaşın da girdiyse Başlat a basın ikiniz de aynı anda aynı kartlarla başlarsınız';
+        startBtn.textContent = 'Başlat';
+        if(hRoomData) hOnRoomRefresh();
+      } else {
+        banner.hidden = false;
+        titleEl.textContent = 'Önce oda kodu gir';
+        textEl.textContent = 'Yukarıdan bir kod oluştur ya da arkadaşının kodunu gir ilk giren Oyuncu 1 ikinci giren Oyuncu 2 olur';
+        startBtn.textContent = 'Başla';
+        buildDeck(null);
+      }
+    }
+    hRefreshNames();
+  }
+  function hOnRoomRefresh(){ hLiveProgress.hidden = false; }
+
   function fmt(s){ return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
@@ -1615,17 +2258,9 @@
   }
   function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
 
-  function newGame(){
-    stopTimer();
-    seconds = 0; moves = 0; found = 0; first = null; lock = false; started = false; finished = false;
-    timeEl.textContent = '0:00'; movesEl.textContent = '0';
-    pairsEl.textContent = '0 / ' + pairCount;
-    banner.hidden = false;
-    titleEl.textContent = 'Kartlar karıştı';
-    textEl.textContent = 'Bir karta dokun, sonra aynısını bulmaya çalış. İlk kartı açınca süre başlar.';
-    startBtn.textContent = 'Karıştır ve başla';
+  function buildDeck(deckOverride){
     grid.className = 'mgrid ' + colsClass;
-    var deck = shuffle(SYMBOLS.slice(0, pairCount).concat(SYMBOLS.slice(0, pairCount)));
+    var deck = deckOverride ? deckOverride.slice() : shuffle(SYMBOLS.slice(0, pairCount).concat(SYMBOLS.slice(0, pairCount)));
     grid.innerHTML = '';
     deck.forEach(function(sym){
       var b = document.createElement('button');
@@ -1635,6 +2270,27 @@
       b.addEventListener('click', function(){ flip(b); });
       grid.appendChild(b);
     });
+  }
+
+  function newGame(){
+    if(hMode === 'race' && hRoomRef){ hRequestStart(); return; }
+    if(hMode === 'race'){
+      stopTimer(); hStopCount();
+      seconds = 0; moves = 0; found = 0; first = null; lock = false; started = false; finished = false; hRaceActive = false;
+      timeEl.textContent = '0:00'; movesEl.textContent = '0';
+      pairsEl.textContent = '0 / ' + pairCount;
+      buildDeck(null);
+      return;
+    }
+    stopTimer();
+    seconds = 0; moves = 0; found = 0; first = null; lock = false; started = false; finished = false;
+    timeEl.textContent = '0:00'; movesEl.textContent = '0';
+    pairsEl.textContent = '0 / ' + pairCount;
+    banner.hidden = false;
+    titleEl.textContent = 'Kartlar karıştı';
+    textEl.textContent = 'Bir karta dokun, sonra aynısını bulmaya çalış. İlk kartı açınca süre başlar.';
+    startBtn.textContent = 'Karıştır ve başla';
+    buildDeck(null);
     showBest();
   }
 
@@ -1646,17 +2302,21 @@
 
   function flip(card){
     if(lock || finished) return;
+    if(hCounting) return;
+    if(hMode === 'race' && !hRaceActive) return;
     if(card.classList.contains('open') || card.classList.contains('done')) return;
     if(!started){ started = true; banner.hidden = true; startTimer(); }
     card.classList.add('open');
     card.setAttribute('aria-label', 'Açık kart: ' + card.dataset.sym);
     if(!first){ first = card; return; }
     moves++; movesEl.textContent = moves;
+    hPushProgress();
     var a = first, b = card; first = null;
     if(a.dataset.sym === b.dataset.sym){
       setTimeout(function(){
         a.classList.add('done'); b.classList.add('done');
         found++; pairsEl.textContent = found + ' / ' + pairCount;
+        hPushProgress();
         if(found === pairCount) win();
       }, 220);
     } else {
@@ -1671,6 +2331,21 @@
 
   function win(){
     finished = true; stopTimer();
+    if(hMode === 'race'){
+      hRaceActive = false;
+      hMyDone = true;
+      var used = hStartStamp ? Math.round(((Date.now() - hStartStamp) / 1000) * 100) / 100 : seconds;
+      if(hRoomRef && hMySlot){
+        try{ hRoomRef.child('players/' + hMySlot).update({ found: found, moves: moves, total: pairCount, done: true, used: used }); }catch(e){}
+      }
+      banner.hidden = false;
+      titleEl.textContent = 'Bitirdin, ' + hMyName();
+      textEl.textContent = pairCount + ' çifti ' + moves + ' hamlede, ' + hFmtT(used) + ' saniyede bitirdin. Sonucun ' + hOppName() + ' adlı oyuncuya gitti.';
+      startBtn.textContent = 'Tekrar yarış';
+      hShowResult();
+      banner.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
     var prev = best[pairCount];
     if(!prev || moves < prev.moves || (moves === prev.moves && seconds < prev.seconds)) best[pairCount] = { moves: moves, seconds: seconds };
     banner.hidden = false;
@@ -1690,8 +2365,65 @@
       newGame();
     });
   });
-  startBtn.addEventListener('click', newGame);
-  document.getElementById('hRestartBtn').addEventListener('click', newGame);
+  startBtn.addEventListener('click', function(){
+    if(hMode === 'race' && !hRoomRef){ hCodeInput.focus(); hRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    newGame();
+  });
+  document.getElementById('hRestartBtn').addEventListener('click', function(){
+    if(hMode === 'race' && !hRoomRef){ hCodeInput.focus(); hRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    newGame();
+  });
+
+  /* ---------- yarış kontrolleri ---------- */
+  hModeBtnSolo.addEventListener('click', function(){ hSetMode('solo'); });
+  hModeBtnRace.addEventListener('click', function(){ hSetMode('race'); });
+  hNameInput.addEventListener('input', function(){
+    if(hNameInput.value.length > 20) hNameInput.value = hNameInput.value.slice(0, 20);
+    hRefreshNames();
+    hSyncName();
+    if(hMode === 'race' && hRoomData && hMySlot){
+      var meNow = (hRoomData.players || {})[hMySlot];
+      if(meNow && meNow.done) hShowResult();
+    }
+  });
+  hNameInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); hNameInput.blur(); }
+  });
+  document.getElementById('hJoinBtn').addEventListener('click', function(){
+    var c = hCleanCode(hCodeInput.value);
+    if(c.length < 3){ hCodeInput.focus(); hCodeInput.value = c; return; }
+    hCodeInput.value = c;
+    hJoinRoom(c);
+  });
+  hCodeInput.addEventListener('input', function(){ hCodeInput.value = hCleanCode(hCodeInput.value); });
+  hCodeInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('hJoinBtn').click(); }
+  });
+  document.getElementById('hGenBtn').addEventListener('click', function(){
+    var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var c = '';
+    for(var i=0;i<4;i++) c += letters.charAt(Math.floor(Math.random()*letters.length));
+    hCodeInput.value = c;
+    hJoinRoom(c);
+  });
+  hLiveStartBtn.addEventListener('click', function(){
+    hRequestStart();
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('hLeaveBtn').addEventListener('click', function(){ hLeaveRoom(); });
+  window.addEventListener('beforeunload', function(){
+    if(hRoomRef && hMySlot){ try{ hRoomRef.child('players/' + hMySlot).remove(); }catch(e){} }
+  });
+  // Menüye dönülürse yarış da biter, odadan çıkılır
+  var __prevHookH = window.__cigamesOnShow;
+  window.__cigamesOnShow = function(name){
+    if(__prevHookH) __prevHookH(name);
+    if(name !== 'hafiza'){
+      if(hMode === 'race' && hRoomRef) hLeaveRoom();
+      else { stopTimer(); hStopCount(); }
+    }
+  };
+
   newGame();
 })();
 </script>
@@ -1715,6 +2447,456 @@
   var sel = -1, noteMode = false, mistakes = 0, hints = 0, finished = false;
   var seconds = 0, timer = null, started = false;
   var best = {};
+
+  /* ---------- canlı yarış (Schulte ile aynı Firebase, odalar rooms/sudoku-KOD altında) ---------- */
+  var suModeBtnSolo = document.getElementById('suModeSolo');
+  var suModeBtnRace = document.getElementById('suModeRace');
+  var suNameInput = document.getElementById('suNameInput');
+  var suRacePanel = document.getElementById('suRacePanel');
+  var suFbStatus = document.getElementById('suFbStatus');
+  var suFbStatusText = document.getElementById('suFbStatusText');
+  var suCodeInput = document.getElementById('suCodeInput');
+  var suRoomBox = document.getElementById('suRoomBox');
+  var suRoomCodeVal = document.getElementById('suRoomCodeVal');
+  var suYouAreVal = document.getElementById('suYouAreVal');
+  var suP1Card = document.getElementById('suP1Card');
+  var suP2Card = document.getElementById('suP2Card');
+  var suP1NameEl = document.getElementById('suP1Name');
+  var suP2NameEl = document.getElementById('suP2Name');
+  var suP1Stat = document.getElementById('suP1Stat');
+  var suP2Stat = document.getElementById('suP2Stat');
+  var suRoomStatus = document.getElementById('suRoomStatus');
+  var suLiveStartBtn = document.getElementById('suLiveStartBtn');
+  var suSyncNote = document.getElementById('suSyncNote');
+  var suLiveNotice = document.getElementById('suLiveNotice');
+  var suLiveProgress = document.getElementById('suLiveProgress');
+  var suMyFill = document.getElementById('suMyFill');
+  var suMyCount = document.getElementById('suMyCount');
+  var suOppFill = document.getElementById('suOppFill');
+  var suOppCount = document.getElementById('suOppCount');
+  var suMyLpName = document.getElementById('suMyLpName');
+  var suOppLpName = document.getElementById('suOppLpName');
+  var suLiveResult = document.getElementById('suLiveResult');
+  var suMyResult = document.getElementById('suMyResult');
+  var suOppResult = document.getElementById('suOppResult');
+  var suVerdict = document.getElementById('suVerdict');
+  var suHintSolo = document.getElementById('suHintSolo');
+  var suHintRace = document.getElementById('suHintRace');
+  var suTitleEl = document.getElementById('suTitle');
+
+  var suMode = 'solo'; // 'solo' | 'race'
+  var suDb = null, suFbReady = false, suFbError = false, suOffset = 0;
+  var suRaceCode = '', suRoomRef = null, suMySlot = null, suOppSlot = null, suRoomData = null;
+  var suStartedFor = null, suNotifiedFor = null, suMyDone = false;
+  var suRaceActive = false, suCounting = false, suCountTimer = null, suStartStamp = 0;
+  var suEmptyTotal = 0;
+  var SU_FB_CONFIG = {
+    apiKey: "AIzaSyAz5gWpPMH1yTSpebY1uQhMtSDVU_eKqQk",
+    authDomain: "schulte-yarisi.firebaseapp.com",
+    databaseURL: "https://schulte-yarisi-default-rtdb.firebaseio.com",
+    projectId: "schulte-yarisi",
+    storageBucket: "schulte-yarisi.firebasestorage.app",
+    messagingSenderId: "295190959471",
+    appId: "1:295190959471:web:54e743a4acac990bd2849a"
+  };
+  function suNow(){ return Date.now() + suOffset; }
+  function suFmtT(x){ return Number(x).toFixed(1).replace('.', ','); }
+  function suSetFb(state, text){
+    suFbStatus.classList.toggle('on', state === 'on');
+    suFbStatus.classList.toggle('err', state === 'err');
+    suFbStatusText.textContent = text;
+  }
+  function suInitFb(){
+    if(suFbReady) return true;
+    if(suFbError) return false;
+    if(typeof firebase === 'undefined'){
+      suFbError = true;
+      suSetFb('err', 'Canlı bağlantı yüklenemedi internetini kontrol edip sayfayı yenile');
+      return false;
+    }
+    try{
+      if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(SU_FB_CONFIG);
+      suDb = firebase.database();
+      suDb.ref('.info/serverTimeOffset').on('value', function(s){ suOffset = s.val() || 0; });
+      suDb.ref('.info/connected').on('value', function(s){
+        if(s.val() === true) suSetFb('on', 'Canlı sunucuya bağlı');
+        else suSetFb('', 'Canlı sunucuya bağlanıyor');
+      });
+      suFbReady = true;
+      return true;
+    }catch(e){
+      suFbError = true;
+      suSetFb('err', 'Canlı bağlantı kurulamadı');
+      return false;
+    }
+  }
+  function suEnteredName(){ return (suNameInput.value || '').trim().replace(/\s+/g, ' ').slice(0, 20); }
+  function suFallback(slot){ return slot === 'p2' ? 'Oyuncu 2' : 'Oyuncu 1'; }
+  function suMyName(){
+    var n = suEnteredName();
+    if(n) return n;
+    if(suMode === 'race' && suMySlot) return suFallback(suMySlot);
+    return 'Oyuncu 1';
+  }
+  function suNameFor(slot, p){
+    if(p && p.name && String(p.name).trim()) return String(p.name).trim().replace(/\s+/g, ' ').slice(0, 20);
+    if(slot && slot === suMySlot){ var en = suEnteredName(); if(en) return en; }
+    return suFallback(slot);
+  }
+  function suOppName(){
+    if(!suOppSlot) return 'Oyuncu 2';
+    var players = (suRoomData && suRoomData.players) || {};
+    return suNameFor(suOppSlot, players[suOppSlot]);
+  }
+  function suRefreshNames(){
+    if(suMyLpName) suMyLpName.textContent = suMyName();
+    if(suOppLpName) suOppLpName.textContent = suOppName();
+    if(suMySlot) suYouAreVal.textContent = suMyName();
+    if(suRoomData){
+      var players = suRoomData.players || {};
+      if(suP1NameEl) suP1NameEl.textContent = suNameFor('p1', players.p1);
+      if(suP2NameEl) suP2NameEl.textContent = suNameFor('p2', players.p2);
+    }
+  }
+  function suSyncName(){
+    if(suMode === 'race' && suRoomRef && suMySlot){
+      try{ suRoomRef.child('players/' + suMySlot + '/name').set(suEnteredName()); }catch(e){}
+    }
+  }
+  function suCleanCode(raw){ return (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+  function suCorrectCount(){
+    var c = 0;
+    for(var i=0;i<81;i++) if(!given[i] && puzzle[i] !== 0 && puzzle[i] === solution[i]) c++;
+    return c;
+  }
+  function suPlayerText(p){
+    if(!p) return 'Bekleniyor';
+    var tot = p.total || suEmptyTotal || 0;
+    if(p.done) return 'Bitirdi — ' + suFmtT(p.used || 0) + ' sn, ' + (p.mistakes || 0) + ' hata';
+    return 'Oyunda ' + (p.found || 0) + ' / ' + tot + ' hücre doğru';
+  }
+  function suResultText(label, p){
+    if(!p) return label + ' henüz yok';
+    var tot = p.total || suEmptyTotal || 0;
+    if(!p.done) return label + ' henüz bitirmedi ' + (p.found || 0) + ' / ' + tot + ' hücre doğru doldurdu';
+    return label + ' sudokuyu ' + suFmtT(p.used || 0) + ' saniyede, ' + (p.mistakes || 0) + ' hata ve ' + (p.hints || 0) + ' ipucuyla bitirdi';
+  }
+  function suPushProgress(){
+    var c = suCorrectCount();
+    if(suMode === 'race' && suMySlot){
+      suMyFill.style.width = (suEmptyTotal ? c / suEmptyTotal * 100 : 0) + '%';
+      suMyCount.textContent = c + ' / ' + suEmptyTotal;
+      if(suRoomRef){
+        try{ suRoomRef.child('players/' + suMySlot).update({ found: c, total: suEmptyTotal, mistakes: mistakes, hints: hints }); }catch(e){}
+      }
+    }
+  }
+  function suAsArr(b){
+    if(!b) return null;
+    if(Object.prototype.toString.call(b) === '[object Array]') return b.slice();
+    return Object.keys(b).sort(function(a,b2){ return a-b2; }).map(function(k){ return b[k]; });
+  }
+  function suStopCount(){
+    if(suCountTimer){ clearInterval(suCountTimer); suCountTimer = null; }
+    suCounting = false;
+  }
+  function suDetach(){
+    if(suRoomRef){
+      try{ suRoomRef.off(); }catch(e){}
+      if(suMySlot){
+        try{
+          suRoomRef.child('players/' + suMySlot).onDisconnect().cancel();
+          suRoomRef.child('players/' + suMySlot).remove();
+        }catch(e){}
+      }
+    }
+    suRoomRef = null; suMySlot = null; suOppSlot = null; suRoomData = null;
+    suStartedFor = null; suNotifiedFor = null; suMyDone = false; suRaceActive = false;
+  }
+  function suJoinRoom(code){
+    if(!suInitFb()){
+      suRoomBox.hidden = false;
+      suRoomCodeVal.textContent = code;
+      suRoomStatus.textContent = 'Canlı bağlantı yok tek kişilik mod çalışıyor ama yarış için internet bağlantısı lazım';
+      return;
+    }
+    suDetach();
+    suRaceCode = code;
+    suRoomBox.hidden = false;
+    suRoomCodeVal.textContent = code;
+    suYouAreVal.textContent = '…';
+    suRoomStatus.textContent = 'Odaya giriliyor';
+    suLiveStartBtn.disabled = true;
+    suSyncNote.hidden = true;
+    var ref = suDb.ref('rooms/sudoku-' + code);
+    var playerData = { name: suEnteredName(), found: 0, total: 0, mistakes: 0, hints: 0, done: false, used: null, joinedAt: suNow() };
+    var claimed = null;
+    ref.transaction(function(current){
+      if(current === null){
+        claimed = 'p1';
+        var room = { status: 'waiting', createdAt: suNow(), players: {} };
+        room.players.p1 = playerData;
+        return room;
+      }
+      var players = current.players || {};
+      if(!players.p1) claimed = 'p1';
+      else if(!players.p2) claimed = 'p2';
+      else return;
+      players[claimed] = playerData;
+      current.players = players;
+      if(current.status === 'finished') current.status = 'waiting';
+      return current;
+    }).then(function(result){
+      if(!result || !result.committed || !claimed){
+        suRoomStatus.textContent = 'Bu oda dolu iki oyuncu zaten var başka bir kod deneyin';
+        suYouAreVal.textContent = 'giremedin';
+        return;
+      }
+      var snapVal = result.snapshot ? result.snapshot.val() : null;
+      var snapPlayers = (snapVal && snapVal.players) || {};
+      if(!snapPlayers[claimed]){
+        suRoomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
+        suSetFb('err', 'Canlı sunucuya yazılamadı');
+        return;
+      }
+      suMySlot = claimed;
+      suOppSlot = (suMySlot === 'p1') ? 'p2' : 'p1';
+      suRoomRef = ref;
+      suYouAreVal.textContent = suMyName();
+      suRefreshNames();
+      try{ ref.child('players/' + suMySlot).onDisconnect().remove(); }catch(e){}
+      ref.on('value', suOnRoom, function(){
+        suSetFb('err', 'Oda dinlenemedi veritabanı izni hatası');
+        suRoomStatus.textContent = 'Bağlantı hatası oldu sayfayı yenileyip tekrar dene';
+      });
+      banner.hidden = false;
+      suTitleEl.classList.remove('count');
+      suTitleEl.textContent = 'Odaya girdin';
+      bannerText.textContent = 'Arkadaşın da aynı kodu girince Başlat aktif olur biriniz basınca ikiniz de aynı anda aynı bulmacayla başlarsınız';
+      document.getElementById('suAgainBtn').textContent = 'Başlat';
+    }).catch(function(){
+      suRoomStatus.textContent = 'Odaya girilemedi bağlantıyı kontrol edip tekrar dene';
+      suSetFb('err', 'Canlı sunucuya yazılamadı');
+    });
+  }
+  function suOnRoom(snap){
+    var data = snap.val();
+    if(!data){
+      suRoomData = null;
+      suRoomStatus.textContent = 'Oda kapandı yeni kod oluşturup tekrar girin';
+      return;
+    }
+    suRoomData = data;
+    var players = data.players || {};
+    var p1 = players.p1 || null, p2 = players.p2 || null;
+    var me = suMySlot ? players[suMySlot] : null;
+    var opp = suOppSlot ? players[suOppSlot] : null;
+    suP1Stat.textContent = suPlayerText(p1);
+    suP2Stat.textContent = suPlayerText(p2);
+    suRefreshNames();
+    suP1Card.classList.toggle('me', suMySlot === 'p1');
+    suP2Card.classList.toggle('me', suMySlot === 'p2');
+    suP1Card.classList.toggle('done', !!(p1 && p1.done));
+    suP2Card.classList.toggle('done', !!(p2 && p2.done));
+    var bothIn = !!(p1 && p2);
+    if(data.status === 'playing') suRoomStatus.textContent = 'Yarış sürüyor bol şans';
+    else if(!bothIn) suRoomStatus.textContent = 'Arkadaşının girmesi bekleniyor kodu ona gönder o da Canlı Yarış bölümünden aynı kodu girsin';
+    else suRoomStatus.textContent = 'İkiniz de odadasınız biriniz Başlat a basabilir';
+    suLiveStartBtn.disabled = !bothIn || data.status === 'playing';
+    suLiveStartBtn.textContent = (data.status === 'finished' || (p1 && p1.done) || (p2 && p2.done))
+      ? 'Tekrar yarış — ikiniz de aynı anda başlarsınız'
+      : 'Başlat — ikiniz de aynı anda başlarsınız';
+    if(suMode === 'race' && suMySlot){
+      suLiveProgress.hidden = false;
+      var tot = (me && me.total) || suEmptyTotal || (opp && opp.total) || 0;
+      var of = (opp && opp.found) || 0;
+      var mf = (suRaceActive || suMyDone) ? suCorrectCount() : ((me && me.found) || 0);
+      suMyFill.style.width = (tot ? mf / tot * 100 : 0) + '%';
+      suMyCount.textContent = mf + ' / ' + tot;
+      suOppFill.style.width = (tot ? of / tot * 100 : 0) + '%';
+      suOppCount.textContent = of + ' / ' + tot;
+      if(suMyLpName) suMyLpName.textContent = suMyName();
+      if(suOppLpName) suOppLpName.textContent = suNameFor(suOppSlot, opp);
+    }
+    if(opp && opp.done && data.startAt){
+      suLiveNotice.hidden = false;
+      suLiveNotice.textContent = suNameFor(suOppSlot, opp) + ' ' + suFmtT(opp.used || 0) + ' saniyede bitirdi';
+      if(suNotifiedFor !== data.startAt){
+        suNotifiedFor = data.startAt;
+        if(navigator.vibrate){ try{ navigator.vibrate([60, 40, 60]); }catch(e){} }
+      }
+    }
+    if(data.status === 'playing' && data.startAt && suStartedFor !== data.startAt){
+      suStartedFor = data.startAt;
+      suNotifiedFor = null;
+      suMyDone = false;
+      suLiveNotice.hidden = true;
+      suLiveResult.hidden = true;
+      suVerdict.hidden = true;
+      suScheduleStart(data);
+    }
+    if(me && me.done) suShowResult();
+  }
+  function suScheduleStart(data){
+    stopTimer(); suStopCount();
+    suRaceActive = false;
+    var raceDiff = data.diff || diff;
+    if(raceDiff !== diff){
+      diff = raceDiff;
+      document.querySelectorAll('[data-sdiff]').forEach(function(x){
+        x.classList.toggle('active', x.getAttribute('data-sdiff') === diff);
+      });
+    }
+    var puz = suAsArr(data.puzzle), sol = suAsArr(data.solution);
+    if(!puz || !sol || puz.length !== 81 || sol.length !== 81) return;
+    seconds = 0; mistakes = 0; hints = 0; sel = -1; finished = false; started = false; noteMode = false;
+    noteBtn.classList.remove('on'); noteBtn.setAttribute('aria-pressed', 'false');
+    timeEl.textContent = '0:00'; mistakesEl.textContent = '0'; hintsEl.textContent = '0';
+    solution = sol.slice();
+    puzzle = puz.slice();
+    given = puzzle.map(function(v){ return v !== 0; });
+    notes = Array.from({length:81}, function(){ return []; });
+    suEmptyTotal = given.filter(function(g){ return !g; }).length;
+    buildBoard();
+    banner.hidden = false;
+    suTitleEl.classList.add('count');
+    bannerText.textContent = 'Aynı bulmaca ikinizde de açılıyor hazır ol';
+    document.getElementById('suAgainBtn').hidden = true;
+    suCounting = true;
+    var startAt = data.startAt;
+    function tick(){
+      var remain = startAt - suNow();
+      if(remain <= 0){
+        suStopCount();
+        suTitleEl.classList.remove('count');
+        document.getElementById('suAgainBtn').hidden = false;
+        document.getElementById('suAgainBtn').textContent = 'Yeni sudoku';
+        banner.hidden = true;
+        suStartStamp = startAt - suOffset;
+        seconds = 0;
+        suRaceActive = true; started = true;
+        startTimer();
+        suPushProgress();
+        return;
+      }
+      suTitleEl.textContent = Math.ceil(remain / 1000);
+    }
+    tick();
+    suCountTimer = setInterval(tick, 100);
+  }
+  function suRequestStart(){
+    suSyncName();
+    if(!suRoomRef || !suMySlot){
+      suCodeInput.focus();
+      suRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var players = (suRoomData && suRoomData.players) || {};
+    if(!(players.p1 && players.p2)){
+      suSyncNote.hidden = false;
+      suSyncNote.textContent = 'Önce arkadaşının da aynı kodu girip odaya girmesini bekle';
+      return;
+    }
+    suSyncNote.hidden = true;
+    suLiveNotice.hidden = true;
+    suLiveResult.hidden = true;
+    generate();
+    var emptyTotal = given.filter(function(g){ return !g; }).length;
+    var updates = {};
+    updates['status'] = 'playing';
+    updates['puzzle'] = puzzle.slice();
+    updates['solution'] = solution.slice();
+    updates['diff'] = diff;
+    updates['startAt'] = suNow() + 3500;
+    updates['players/p1/found'] = 0;
+    updates['players/p1/total'] = emptyTotal;
+    updates['players/p1/mistakes'] = 0;
+    updates['players/p1/hints'] = 0;
+    updates['players/p1/done'] = false;
+    updates['players/p1/used'] = null;
+    updates['players/p2/found'] = 0;
+    updates['players/p2/total'] = emptyTotal;
+    updates['players/p2/mistakes'] = 0;
+    updates['players/p2/hints'] = 0;
+    updates['players/p2/done'] = false;
+    updates['players/p2/used'] = null;
+    suRoomRef.update(updates).catch(function(){
+      suSyncNote.hidden = false;
+      suSyncNote.textContent = 'Başlatılamadı bağlantıyı kontrol edip tekrar dene';
+    });
+  }
+  function suShowResult(){
+    if(!suRoomData || !suMySlot) return;
+    var players = suRoomData.players || {};
+    var me = players[suMySlot], opp = players[suOppSlot];
+    if(!me || !me.done) return;
+    suLiveResult.hidden = false;
+    var myName = suNameFor(suMySlot, me), oppName = suNameFor(suOppSlot, opp);
+    suMyResult.textContent = suResultText(myName + ':', me);
+    suOppResult.textContent = suResultText(oppName + ':', opp);
+    if(opp && opp.done){
+      if(suRoomData.status !== 'finished' && suRoomRef){
+        try{ suRoomRef.update({ status: 'finished' }); }catch(e){}
+      }
+      var msg;
+      if(me.used == null || opp.used == null || Math.abs(me.used - opp.used) < 0.05){
+        msg = 'Berabere ' + myName + ' ve ' + oppName + ' aynı hızda bitirdiniz inanılmaz';
+      } else if(me.used < opp.used){
+        msg = myName + ' kazandı — ' + myName + ' ' + suFmtT(me.used) + ' sn, ' + oppName + ' ' + suFmtT(opp.used) + ' sn';
+      } else {
+        msg = oppName + ' kazandı — ' + oppName + ' ' + suFmtT(opp.used) + ' sn, ' + myName + ' ' + suFmtT(me.used) + ' sn bir dahaki sefere';
+      }
+      suVerdict.hidden = false;
+      suVerdict.textContent = msg;
+    } else {
+      suVerdict.hidden = false;
+      suVerdict.textContent = oppName + ' adlı oyuncunun bitirmesi bekleniyor bitirince sonuç buraya otomatik gelecek';
+    }
+  }
+  function suLeaveRoom(){
+    suDetach();
+    suStopCount();
+    suRaceCode = '';
+    suRoomBox.hidden = true;
+    suLiveProgress.hidden = true;
+    suLiveNotice.hidden = true;
+    suLiveResult.hidden = true;
+    suSyncNote.hidden = true;
+    banner.hidden = true;
+    suTitleEl.classList.remove('count');
+    document.getElementById('suAgainBtn').hidden = false;
+    if(suP1NameEl) suP1NameEl.textContent = 'Oyuncu 1';
+    if(suP2NameEl) suP2NameEl.textContent = 'Oyuncu 2';
+    newGame();
+  }
+  function suSetMode(m){
+    suMode = m;
+    suModeBtnSolo.classList.toggle('active', m === 'solo');
+    suModeBtnRace.classList.toggle('active', m === 'race');
+    suRacePanel.hidden = (m !== 'race');
+    suHintSolo.hidden = (m !== 'solo');
+    suHintRace.hidden = (m !== 'race');
+    suLiveProgress.hidden = (m !== 'race' || !suRoomRef);
+    if(m === 'solo'){
+      suLiveResult.hidden = true;
+      suLiveNotice.hidden = true;
+      newGame();
+    } else {
+      suInitFb();
+      if(suRoomRef && suMySlot){
+        suLiveProgress.hidden = false;
+        banner.hidden = false;
+        suTitleEl.classList.remove('count');
+        suTitleEl.textContent = 'Oda hazır';
+        bannerText.textContent = 'Kod ' + suRaceCode + ' arkadaşın da girdiyse Başlat a basın ikiniz de aynı anda aynı bulmacayla başlarsınız';
+        document.getElementById('suAgainBtn').hidden = false;
+        document.getElementById('suAgainBtn').textContent = 'Başlat';
+      } else {
+        newGame();
+      }
+    }
+    suRefreshNames();
+  }
 
   function fmt(s){ return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -1838,6 +3020,8 @@
 
   function place(n){
     if(sel < 0 || finished) return;
+    if(suCounting) return;
+    if(suMode === 'race' && !suRaceActive) return;
     if(given[sel]) return;
     if(!started){ started = true; startTimer(); }
     if(noteMode){
@@ -1864,16 +3048,22 @@
       setTimeout(function(){ cell.classList.remove('shake'); }, 320);
     }
     render();
+    suPushProgress();
     checkWin();
   }
 
   function erase(){
     if(sel < 0 || finished || given[sel]) return;
+    if(suCounting) return;
+    if(suMode === 'race' && !suRaceActive) return;
     puzzle[sel] = 0; notes[sel] = []; render();
+    suPushProgress();
   }
 
   function hint(){
     if(finished) return;
+    if(suCounting) return;
+    if(suMode === 'race' && !suRaceActive) return;
     var empty = [];
     for(var i=0;i<81;i++) if(!given[i] && puzzle[i] !== solution[i]) empty.push(i);
     if(!empty.length) return;
@@ -1881,14 +3071,31 @@
     if(!started){ started = true; startTimer(); }
     puzzle[i] = solution[i]; notes[i] = [];
     hints++; hintsEl.textContent = hints;
-    sel = i; render(); checkWin();
+    sel = i; render(); suPushProgress(); checkWin();
   }
 
   function checkWin(){
     for(var i=0;i<81;i++) if(puzzle[i] !== solution[i]) return;
     finished = true; stopTimer();
+    if(suMode === 'race'){
+      suRaceActive = false;
+      suMyDone = true;
+      var used = suStartStamp ? Math.round(((Date.now() - suStartStamp) / 1000) * 100) / 100 : seconds;
+      if(suRoomRef && suMySlot){
+        try{ suRoomRef.child('players/' + suMySlot).update({ found: suEmptyTotal, total: suEmptyTotal, mistakes: mistakes, hints: hints, done: true, used: used }); }catch(e){}
+      }
+      suTitleEl.textContent = 'Bitirdin, ' + suMyName();
+      bannerText.textContent = diff.charAt(0).toUpperCase() + diff.slice(1) + ' sudokuyu ' + suFmtT(used) + ' saniyede, ' + mistakes + ' hata ve ' + hints + ' ipucuyla bitirdin. Sonucun ' + suOppName() + ' adlı oyuncuya gitti.';
+      banner.hidden = false;
+      document.getElementById('suAgainBtn').hidden = false;
+      document.getElementById('suAgainBtn').textContent = 'Tekrar yarış';
+      suShowResult();
+      banner.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
     var prev = best[diff];
     if(!prev || seconds < prev) best[diff] = seconds;
+    suTitleEl.textContent = 'Sudoku bitti';
     bannerText.textContent = diff.charAt(0).toUpperCase() + diff.slice(1) + ' sudokuyu ' + fmt(seconds) + ' sürede, ' + mistakes + ' hata ve ' + hints + ' ipucuyla bitirdin.';
     banner.hidden = false;
     showBest();
@@ -1901,11 +3108,14 @@
   }
 
   function newGame(){
-    stopTimer();
+    if(suMode === 'race' && suRoomRef){ suRequestStart(); return; }
+    stopTimer(); suStopCount();
+    suRaceActive = false;
     seconds = 0; mistakes = 0; hints = 0; sel = -1; finished = false; started = false;
     timeEl.textContent = '0:00'; mistakesEl.textContent = '0'; hintsEl.textContent = '0';
     banner.hidden = true;
     generate();
+    suEmptyTotal = given.filter(function(g){ return !g; }).length;
     buildBoard();
     showBest();
   }
@@ -1920,8 +3130,65 @@
   });
   document.getElementById('suEraseBtn').addEventListener('click', erase);
   document.getElementById('suHintBtn').addEventListener('click', hint);
-  document.getElementById('suNewBtn').addEventListener('click', newGame);
-  document.getElementById('suAgainBtn').addEventListener('click', newGame);
+  document.getElementById('suNewBtn').addEventListener('click', function(){
+    if(suMode === 'race' && !suRoomRef){ suCodeInput.focus(); suRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    newGame();
+  });
+  document.getElementById('suAgainBtn').addEventListener('click', function(){
+    if(suCounting) return;
+    if(suMode === 'race' && !suRoomRef){ suCodeInput.focus(); suRacePanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    newGame();
+  });
+
+  /* ---------- yarış kontrolleri ---------- */
+  suModeBtnSolo.addEventListener('click', function(){ suSetMode('solo'); });
+  suModeBtnRace.addEventListener('click', function(){ suSetMode('race'); });
+  suNameInput.addEventListener('input', function(){
+    if(suNameInput.value.length > 20) suNameInput.value = suNameInput.value.slice(0, 20);
+    suRefreshNames();
+    suSyncName();
+    if(suMode === 'race' && suRoomData && suMySlot){
+      var meNow = (suRoomData.players || {})[suMySlot];
+      if(meNow && meNow.done) suShowResult();
+    }
+  });
+  suNameInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); suNameInput.blur(); }
+  });
+  document.getElementById('suJoinBtn').addEventListener('click', function(){
+    var c = suCleanCode(suCodeInput.value);
+    if(c.length < 3){ suCodeInput.focus(); suCodeInput.value = c; return; }
+    suCodeInput.value = c;
+    suJoinRoom(c);
+  });
+  suCodeInput.addEventListener('input', function(){ suCodeInput.value = suCleanCode(suCodeInput.value); });
+  suCodeInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('suJoinBtn').click(); }
+  });
+  document.getElementById('suGenBtn').addEventListener('click', function(){
+    var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var c = '';
+    for(var i=0;i<4;i++) c += letters.charAt(Math.floor(Math.random()*letters.length));
+    suCodeInput.value = c;
+    suJoinRoom(c);
+  });
+  suLiveStartBtn.addEventListener('click', function(){
+    suRequestStart();
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('suLeaveBtn').addEventListener('click', function(){ suLeaveRoom(); });
+  window.addEventListener('beforeunload', function(){
+    if(suRoomRef && suMySlot){ try{ suRoomRef.child('players/' + suMySlot).remove(); }catch(e){} }
+  });
+  // Menüye dönülürse yarış da biter, odadan çıkılır
+  var __prevHookSu = window.__cigamesOnShow;
+  window.__cigamesOnShow = function(name){
+    if(__prevHookSu) __prevHookSu(name);
+    if(name !== 'sudoku'){
+      if(suMode === 'race' && suRoomRef) suLeaveRoom();
+      else { stopTimer(); suStopCount(); }
+    }
+  };
   noteBtn.addEventListener('click', function(){
     noteMode = !noteMode;
     noteBtn.classList.toggle('on', noteMode);
