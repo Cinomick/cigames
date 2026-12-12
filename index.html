@@ -576,6 +576,59 @@
   .g-sekil .controls{display:flex;gap:10px;margin-top:14px}.g-sekil .controls .btn{flex:1}
   .g-sekil .best{margin-top:10px;font-size:14px;color:var(--muted)} .g-sekil .best strong{color:var(--text);font-family:"Patrick Hand",sans-serif;font-weight:400}
   .g-sekil .hint{font-family:"Caveat",cursive;color:var(--muted);font-size:19px;margin-top:16px;line-height:1.35}
+
+  .g-sekil .modes{display:flex;margin:0 0 14px;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--card)}
+  .g-sekil .modes button{flex:1;border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:600;padding:9px 10px;min-height:42px;font-family:inherit;cursor:pointer}
+  .g-sekil .modes button + button{border-left:1px solid var(--line)}
+  .g-sekil .modes button.active{background:var(--text);color:var(--card)}
+  .g-sekil .name-box{margin:0 0 18px}
+  .g-sekil .name-box label{display:block;font-family:"Patrick Hand",sans-serif;font-size:17px;margin-bottom:6px}
+  .g-sekil .name-box input{width:100%;border:none;border-bottom:2px solid var(--line-strong);background:transparent;color:var(--text);border-radius:0;padding:8px 2px;font-size:17px;font-weight:500;outline:none;font-family:inherit}
+  .g-sekil .name-box input:focus{border-bottom-color:var(--accent)}
+  .g-sekil .name-box input::placeholder{color:var(--muted);font-weight:400}
+  .g-sekil .name-box .name-hint{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+  .g-sekil .race{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+  .g-sekil .race h2{font-family:"Patrick Hand",sans-serif;margin:0 0 6px;font-size:20px;font-weight:400}
+  .g-sekil .race p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+  .g-sekil .fb-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0;margin:0 0 14px}
+  .g-sekil .fb-status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .g-sekil .fb-status.on .dot{background:var(--green)}
+  .g-sekil .fb-status.err .dot{background:var(--accent)}
+  .g-sekil .fb-status.err{color:var(--accent)}
+  .g-sekil .code-row{display:flex;gap:8px}
+  .g-sekil .code-row input{flex:1;min-width:0;border:1px solid var(--line-strong);background:var(--card);color:var(--text);border-radius:6px;padding:9px 10px;font-size:19px;font-family:"Patrick Hand",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;outline:none}
+  .g-sekil .code-row input:focus{border-color:var(--accent)}
+  .g-sekil .btn.small{padding:9px 18px;font-size:15px}
+  .g-sekil .btn.ghost2{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .g-sekil .btn.wide{width:100%;margin-top:10px}
+  .g-sekil .room-code{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;margin:14px 0 10px;background:var(--card2)}
+  .g-sekil .room-code label{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+  .g-sekil .room-code b{display:block;font-family:"Patrick Hand",sans-serif;font-size:34px;letter-spacing:.22em;font-weight:400;line-height:1.15}
+  .g-sekil .you-are{font-size:15px;margin:0 0 10px}
+  .g-sekil .you-are span{font-family:"Patrick Hand",sans-serif;color:var(--accent);font-size:17px}
+  .g-sekil .players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .g-sekil .player-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+  .g-sekil .player-card.me{border:1.5px solid var(--line-strong)}
+  .g-sekil .player-card .pname{display:block;font-family:"Patrick Hand",sans-serif;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-sekil .player-card .pstat{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+  .g-sekil .player-card.done{border-color:var(--green);background:var(--green-soft)}
+  .g-sekil .room-status{font-size:14px;color:var(--muted);margin:0 0 4px;line-height:1.5}
+  .g-sekil .sync-note{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+  .g-sekil .notice{border:1.5px solid var(--accent);color:var(--accent);border-radius:6px;background:var(--accent-soft);padding:11px 12px;text-align:center;font-family:"Patrick Hand",sans-serif;font-size:18px;line-height:1.3;margin-bottom:14px}
+  .g-sekil .live-progress{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:14px}
+  .g-sekil .lp-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .g-sekil .lp-row .lp-name{width:96px;flex:none;font-family:"Patrick Hand",sans-serif;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-sekil .lp-row .lp-track{flex:1;background:var(--card2);height:7px;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .g-sekil .lp-row .lp-fill{height:100%;width:0%;background:var(--accent);transition:width .2s;display:block}
+  .g-sekil .lp-row.opp .lp-fill{background:var(--green)}
+  .g-sekil .lp-row .lp-count{width:118px;flex:none;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+  .g-sekil .compare{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:16px;margin-top:16px}
+  .g-sekil .compare h2{font-family:"Patrick Hand",sans-serif;margin:0 0 10px;font-size:20px;font-weight:400}
+  .g-sekil .myresult{border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px;line-height:1.5}
+  .g-sekil .myresult:last-of-type{border-bottom:none}
+  .g-sekil .verdict{margin-top:12px;font-family:"Patrick Hand",sans-serif;font-size:19px;line-height:1.35;background:var(--accent-soft);border-radius:6px;padding:12px}
+  .g-sekil .banner .big.count{font-size:64px;color:var(--accent);line-height:1}
+  @media (max-width:380px){ .g-sekil .room-code b{font-size:30px} .g-sekil .lp-row .lp-name{width:70px} .g-sekil .lp-row .lp-count{width:96px} }
 </style>
 </head>
 <body>
@@ -1131,6 +1184,49 @@
         <h1>Şekil <span>hafızası</span></h1>
         <p class="sub">Şekillere iyi bak, kaybolunca aynı yerlerine yerleştir.</p>
       </header>
+
+      <div class="modes" role="tablist" aria-label="Oyun modu">
+        <button type="button" id="skModeSolo" class="active">Tek Kişilik</button>
+        <button type="button" id="skModeRace">Canlı Yarış 🔒</button>
+      </div>
+
+      <div class="name-box">
+        <label for="skNameInput">İsmin</label>
+        <input id="skNameInput" type="text" maxlength="20" placeholder="İsmini yaz" autocomplete="name" autocapitalize="words" spellcheck="false" />
+        <span class="name-hint">Boş bırakırsan "Oyuncu 1 / Oyuncu 2" yazar. Yarışta arkadaşın da kendi ismini kendi telefonundan yazar.</span>
+      </div>
+
+      <section class="race" id="skRacePanel" hidden>
+        <h2>Arkadaşınla canlı yarış — Şekil Hafızası</h2>
+        <div class="auth-gate" data-auth-gate hidden><b>Canlı yarış için giriş gerekli</b><br>Multiplayer oynamak için Google ile giriş yapman gerekiyor. Giriş yapmadan oda kurulamaz ve odaya girilemez. Tek kişilik oyun girişsiz çalışır.<br><button class="btn small" type="button" data-gate-signin>Google ile giriş yap</button></div>
+        <p>İkiniz de giriş yapıp sayfayı açın, isminizi yazın, sonra aynı oda kodunu girin. İlk giren Oyuncu 1, ikinci giren Oyuncu 2 olur. Biriniz Başlat'a basınca ikinize de aynı şekiller aynı anda gösterilir. Yanlış yerleştiren elenir, diğeri devam eder. İkiniz de elenince yüksek skor kazanır, skorlar eşitse hızlı bitiren kazanır. Seviyeniz ve skorunuz canlı görünür.</p>
+        <p class="fb-status" id="skFbStatus"><span class="dot"></span><span id="skFbStatusText">Canlı bağlantı kuruluyor</span></p>
+        <div class="code-row">
+          <input id="skCodeInput" type="text" maxlength="6" placeholder="ODA KODU" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Oda kodu" />
+          <button class="btn small" id="skJoinBtn" type="button">Gir</button>
+        </div>
+        <button class="btn ghost2 wide" id="skGenBtn" type="button">Yeni kod oluştur</button>
+        <div class="room" id="skRoomBox" hidden>
+          <div class="room-code"><label>Oda kodunuz</label><b id="skRoomCodeVal">––––</b></div>
+          <p class="you-are">Sen <span id="skYouAreVal">—</span></p>
+          <div class="players">
+            <div class="player-card" id="skP1Card"><span class="pname" id="skP1Name">Oyuncu 1</span><span class="pstat" id="skP1Stat">Bekleniyor</span></div>
+            <div class="player-card" id="skP2Card"><span class="pname" id="skP2Name">Oyuncu 2</span><span class="pstat" id="skP2Stat">Bekleniyor</span></div>
+          </div>
+          <p class="room-status" id="skRoomStatus">Odaya giriliyor</p>
+          <button class="btn wide" id="skLiveStartBtn" type="button" style="margin-top:6px" disabled>Başlat — ikiniz de aynı anda başlarsınız</button>
+          <button class="btn ghost2 wide" id="skLeaveBtn" type="button">Odadan ayrıl</button>
+          <p class="sync-note" id="skSyncNote" hidden></p>
+        </div>
+      </section>
+
+      <div class="notice" id="skLiveNotice" hidden></div>
+
+      <div class="live-progress" id="skLiveProgress" hidden aria-label="Canlı ilerleme">
+        <div class="lp-row me"><span class="lp-name" id="skMyLpName">Oyuncu 1</span><span class="lp-track"><span class="lp-fill" id="skMyFill"></span></span><span class="lp-count" id="skMyCount">Seviye 1 • 0 puan</span></div>
+        <div class="lp-row opp"><span class="lp-name" id="skOppLpName">Oyuncu 2</span><span class="lp-track"><span class="lp-fill" id="skOppFill"></span></span><span class="lp-count" id="skOppCount">Seviye 1 • 0 puan</span></div>
+      </div>
+
       <div class="hud">
         <div class="stat"><label>Seviye</label><b id="skLevel">1</b></div>
         <div class="stat"><label>Şekil</label><b id="skCount">4</b></div>
@@ -1149,8 +1245,15 @@
           <button class="btn" id="skRestartBtn" type="button" style="background:transparent;color:var(--text)">Yeniden başla</button>
         </div>
       </div>
+      <section class="compare" id="skLiveResult" hidden>
+        <h2>Yarış sonucu</h2>
+        <div class="myresult" id="skMyResult"></div>
+        <div class="myresult" id="skOppResult"></div>
+        <div class="verdict" id="skVerdict" hidden></div>
+      </section>
       <p class="best" id="skBestLine" hidden>En iyi skorun <strong id="skBestVal"></strong></p>
-      <p class="hint">not: aynı hücreye aynı şekille tekrar dokunursan şekil kalkar, silgiyle de silebilirsin.</p>
+      <p class="hint" id="skHintSolo">not: aynı hücreye aynı şekille tekrar dokunursan şekil kalkar, silgiyle de silebilirsin.</p>
+      <p class="hint" id="skHintRace" hidden>not: şekiller ikinize de aynı anda, aynı yerlerde gösterilir. yanlış yerleştirirsen elenirsin, arkadaşın devam eder. ikiniz de elenince yüksek skor, eşitse hızlı bitiren kazanır.</p>
     </div>
   </section>
 </div>
@@ -4066,7 +4169,7 @@
 })();
 </script>
 
-<script>/* ===== SEKIL HAFIZASI (solo) ===== */
+<script>/* ===== SEKIL HAFIZASI (solo + canli yaris, odalar rooms/sekil-KOD) ===== */
 (function(){
   var gridEl = document.getElementById('skGrid');
   var paletteEl = document.getElementById('skPalette');
@@ -4079,6 +4182,24 @@
   var scoreEl = document.getElementById('skScore');
   var bestLine = document.getElementById('skBestLine');
   var bestVal = document.getElementById('skBestVal');
+  var modeSoloBtn = document.getElementById('skModeSolo');
+  var modeRaceBtn = document.getElementById('skModeRace');
+  var nameInput = document.getElementById('skNameInput');
+  var racePanel = document.getElementById('skRacePanel');
+  var fbStatus = document.getElementById('skFbStatus'), fbStatusText = document.getElementById('skFbStatusText');
+  var codeInput = document.getElementById('skCodeInput'), roomBox = document.getElementById('skRoomBox');
+  var roomCodeVal = document.getElementById('skRoomCodeVal'), youAreVal = document.getElementById('skYouAreVal');
+  var p1Card = document.getElementById('skP1Card'), p2Card = document.getElementById('skP2Card');
+  var p1NameEl = document.getElementById('skP1Name'), p2NameEl = document.getElementById('skP2Name');
+  var p1Stat = document.getElementById('skP1Stat'), p2Stat = document.getElementById('skP2Stat');
+  var roomStatus = document.getElementById('skRoomStatus'), liveStartBtn = document.getElementById('skLiveStartBtn'), syncNote = document.getElementById('skSyncNote');
+  var liveNotice = document.getElementById('skLiveNotice'), liveProgress = document.getElementById('skLiveProgress');
+  var myFill = document.getElementById('skMyFill'), myCount = document.getElementById('skMyCount');
+  var oppFill = document.getElementById('skOppFill'), oppCount = document.getElementById('skOppCount');
+  var myLpName = document.getElementById('skMyLpName'), oppLpName = document.getElementById('skOppLpName');
+  var liveResult = document.getElementById('skLiveResult'), myResultEl = document.getElementById('skMyResult');
+  var oppResultEl = document.getElementById('skOppResult'), verdictEl = document.getElementById('skVerdict');
+  var hintSolo = document.getElementById('skHintSolo'), hintRace = document.getElementById('skHintRace');
 
   var SHAPES = [
     { ch: '●', color: '#d64541' },
@@ -4091,17 +4212,37 @@
     { ch: '☾', color: '#8a6d1f' }
   ];
   var CELLS = 16;
+  var MAX_SCORE = 130; // 4+5+...+16
   var level = 1, score = 0;
-  var target = [];      // hucre -> sekil indexi veya -1
-  var placed = [];      // oyuncunun yerlestirdigi
-  var phase = 'idle';   // idle | show | place | over
-  var selected = 0;     // paletten secili sekil, -1 = silgi
+  var target = [], placed = [];
+  var phase = 'idle';   // idle | wait | show | place | over
+  var selected = 0;
   var timer = null;
   var bestScore = 0, bestLevel = 0;
+  var mode = 'solo';
+  var seed = 1;
+  var FB={apiKey:"AIzaSyAz5gWpPMH1yTSpebY1uQhMtSDVU_eKqQk",authDomain:"schulte-yarisi.firebaseapp.com",databaseURL:"https://schulte-yarisi-default-rtdb.firebaseio.com",projectId:"schulte-yarisi",storageBucket:"schulte-yarisi.firebasestorage.app",messagingSenderId:"295190959471",appId:"1:295190959471:web:54e743a4acac990bd2849a"};
+  var db = null, fbReady = false, fbError = false, offset = 0;
+  var raceCode = '', roomRef = null, mySlot = null, oppSlot = null, roomData = null;
+  var startedFor = null, notifiedFor = null, myDone = false, raceActive = false;
+  var counting = false, countTimer = null, raceStartAt = 0;
 
   function countFor(lv){ return Math.min(3 + lv, CELLS); }
   function showMs(n){ return Math.min(2000 + n * 250, 5500); }
   function clearTimer(){ if(timer){ clearTimeout(timer); timer = null; } }
+  function stopCount(){ if(countTimer){ clearInterval(countTimer); countTimer = null; } counting = false; }
+  function nowS(){ return Date.now() + offset; }
+  function fmtD(x){ return Number(x).toFixed(1).replace('.', ','); }
+  // tohumlu rastgele: ayni tohum + seviye = iki oyuncuda da ayni sekiller
+  function rngFor(lv){
+    var a = (seed ^ (lv * 2654435761)) >>> 0;
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
 
   function renderHud(){
     levelEl.textContent = level;
@@ -4163,19 +4304,21 @@
   function newLevel(){
     clearTimer();
     var n = countFor(level);
+    var rnd = rngFor(level);
     target = []; placed = [];
     for(var i = 0; i < CELLS; i++){ target.push(-1); placed.push(-1); }
     var order = [];
     for(var j = 0; j < CELLS; j++) order.push(j);
     for(var k = order.length - 1; k > 0; k--){
-      var r = Math.floor(Math.random() * (k + 1));
+      var r = Math.floor(rnd() * (k + 1));
       var tmp = order[k]; order[k] = order[r]; order[r] = tmp;
     }
-    for(var m = 0; m < n; m++) target[order[m]] = Math.floor(Math.random() * SHAPES.length);
+    for(var m = 0; m < n; m++) target[order[m]] = Math.floor(rnd() * SHAPES.length);
     phase = 'show';
     paletteEl.hidden = true;
     checkBtn.hidden = true;
     startBtn.hidden = true;
+    titleEl.classList.remove('count');
     titleEl.textContent = 'Seviye ' + level + ' — iyi bak!';
     textEl.textContent = n + ' şekil ' + Math.round(showMs(n) / 100) / 10 + ' saniye görünecek, yerlerini ve renklerini aklında tut.';
     renderHud();
@@ -4191,6 +4334,7 @@
     }, showMs(n));
   }
   function startGame(){
+    seed = Math.floor(Math.random() * 2147483647) + 1;
     level = 1; score = 0;
     newLevel();
   }
@@ -4220,42 +4364,428 @@
         else { marks[i] = 'bad'; allOk = false; }
       }
     }
+    phase = 'over';
+    paletteEl.hidden = true;
+    checkBtn.hidden = true;
     if(allOk){
       score += n;
-      phase = 'over';
-      paletteEl.hidden = true;
-      checkBtn.hidden = true;
-      titleEl.textContent = 'Doğru! 🎉';
-      textEl.textContent = 'Seviye ' + level + ' tamam, skorun ' + score + '. Sıradaki seviye geliyor…';
       renderHud();
       renderGrid(marks);
-      level++;
-      if(countFor(level) >= CELLS && n >= CELLS){
+      if(n >= CELLS){
         titleEl.textContent = 'Tabloyu tamamen yaptın! 🏆';
-        textEl.textContent = 'Bütün şekilleri doğru yerleştirdin, skorun ' + score + '. Tekrar oynamak için Başla\'ya bas.';
+        textEl.textContent = 'Bütün şekilleri doğru yerleştirdin, skorun ' + score + '.';
         startBtn.hidden = false;
-        startBtn.textContent = 'Tekrar oyna';
+        startBtn.textContent = mode === 'race' ? 'Tekrar yarış' : 'Tekrar oyna';
         saveRecord();
+        if(mode === 'race') finishRace(false);
         return;
       }
+      titleEl.textContent = 'Doğru! 🎉';
+      textEl.textContent = 'Seviye ' + level + ' tamam, skorun ' + score + '. Sıradaki seviye geliyor…';
+      level++;
+      if(mode === 'race') pushProgress();
       clearTimer();
       timer = setTimeout(newLevel, 1400);
     } else {
-      phase = 'over';
-      paletteEl.hidden = true;
-      checkBtn.hidden = true;
-      titleEl.textContent = 'Olmadı, oyun bitti';
-      textEl.textContent = 'Doğru yerleşim tabloda görünüyor, kırmızılar yanlış ya da eksik olanlar. Seviye ' + level + '\'e ulaştın, skorun ' + score + '. Tekrar denemek için Başla\'ya bas.';
+      titleEl.textContent = mode === 'race' ? 'Yanlış, elendin!' : 'Olmadı, oyun bitti';
+      textEl.textContent = 'Doğru yerleşim tabloda görünüyor, kırmızılar yanlış ya da eksik olanlar. Seviye ' + level + '\'e ulaştın, skorun ' + score + '.';
       startBtn.hidden = false;
-      startBtn.textContent = 'Tekrar oyna';
+      startBtn.textContent = mode === 'race' ? 'Tekrar yarış' : 'Tekrar oyna';
       renderHud();
       renderGrid(marks);
       saveRecord();
+      if(mode === 'race') finishRace(true);
     }
   }
-  startBtn.addEventListener('click', startGame);
+
+  /* ---------- canli yaris ---------- */
+  function setFb(st, tx){
+    fbStatus.classList.toggle('on', st === 'on');
+    fbStatus.classList.toggle('err', st === 'err');
+    fbStatusText.textContent = tx;
+  }
+  function initFb(){
+    if(fbReady) return true;
+    if(fbError) return false;
+    if(typeof firebase === 'undefined'){ fbError = true; setFb('err', 'Canlı bağlantı yüklenemedi'); return false; }
+    try{
+      if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(FB);
+      db = firebase.database();
+      db.ref('.info/serverTimeOffset').on('value', function(s){ offset = s.val() || 0; });
+      db.ref('.info/connected').on('value', function(s){
+        if(s.val() === true) setFb('on', 'Canlı sunucuya bağlı');
+        else setFb('', 'Canlı sunucuya bağlanıyor');
+      });
+      fbReady = true; return true;
+    }catch(e){ fbError = true; setFb('err', 'Canlı bağlantı kurulamadı'); return false; }
+  }
+  function enteredName(){ return (nameInput.value || '').trim().replace(/\s+/g, ' ').slice(0, 20); }
+  function fallback(slot){ return slot === 'p2' ? 'Oyuncu 2' : 'Oyuncu 1'; }
+  function myName(){
+    var n = enteredName(); if(n) return n;
+    if(mode === 'race' && mySlot) return fallback(mySlot);
+    return 'Oyuncu 1';
+  }
+  function nameFor(slot, p){
+    if(p && p.name && String(p.name).trim()) return String(p.name).trim().slice(0, 20);
+    if(slot && slot === mySlot){ var en = enteredName(); if(en) return en; }
+    return fallback(slot);
+  }
+  function oppName(){
+    if(!oppSlot) return 'Oyuncu 2';
+    var pl = (roomData && roomData.players) || {};
+    return nameFor(oppSlot, pl[oppSlot]);
+  }
+  function refreshNames(){
+    if(myLpName) myLpName.textContent = myName();
+    if(oppLpName) oppLpName.textContent = oppName();
+    if(mySlot) youAreVal.textContent = myName();
+    if(roomData){
+      var pl = roomData.players || {};
+      if(p1NameEl) p1NameEl.textContent = nameFor('p1', pl.p1);
+      if(p2NameEl) p2NameEl.textContent = nameFor('p2', pl.p2);
+    }
+  }
+  function syncName(){
+    if(mode === 'race' && roomRef && mySlot){
+      try{ roomRef.child('players/' + mySlot + '/name').set(enteredName()); }catch(e){}
+    }
+  }
+  function cleanCode(r){ return (r || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+  function syncGate(){
+    var logged = !!window.__cigamesUser;
+    document.querySelectorAll('#view-sekil [data-auth-gate]').forEach(function(el){ el.hidden = logged; });
+  }
+  window.addEventListener('cigames-auth', function(){ syncGate(); });
+  function pushProgress(){
+    if(mode === 'race' && roomRef && mySlot){
+      try{ roomRef.child('players/' + mySlot).update({ level: level, score: score }); }catch(e){}
+    }
+  }
+  function finishRace(eliminated){
+    raceActive = false; myDone = true;
+    var used = raceStartAt ? Math.round(((nowS() - raceStartAt) / 1000) * 100) / 100 : 0;
+    if(roomRef && mySlot){
+      try{ roomRef.child('players/' + mySlot).update({ level: level, score: score, done: true, eliminated: !!eliminated, used: used }); }catch(e){}
+    }
+    showResult();
+  }
+  function detach(){
+    if(roomRef){
+      try{ roomRef.off(); }catch(e){}
+      if(mySlot){
+        try{ roomRef.child('players/' + mySlot).onDisconnect().cancel(); roomRef.child('players/' + mySlot).remove(); }catch(e){}
+      }
+    }
+    roomRef = null; mySlot = null; oppSlot = null; roomData = null;
+    startedFor = null; notifiedFor = null; myDone = false; raceActive = false;
+  }
+  function joinRoom(code){
+    if(!window.__cigamesUser){
+      roomBox.hidden = false; roomCodeVal.textContent = code;
+      roomStatus.textContent = 'Canlı yarış için önce Google ile giriş yapmalısın.';
+      setFb('err', 'Giriş gerekli — multiplayer için giriş yapmalısın');
+      syncGate(); return;
+    }
+    if(!initFb()){
+      roomBox.hidden = false; roomCodeVal.textContent = code;
+      roomStatus.textContent = 'Canlı bağlantı yok'; return;
+    }
+    detach(); raceCode = code;
+    roomBox.hidden = false; roomCodeVal.textContent = code;
+    youAreVal.textContent = '…'; roomStatus.textContent = 'Odaya giriliyor';
+    liveStartBtn.disabled = true; syncNote.hidden = true;
+    var ref = db.ref('rooms/sekil-' + code);
+    var pd = { name: enteredName(), uid: window.__cigamesUser.uid, level: 1, score: 0, done: false, eliminated: false, used: null, joinedAt: nowS() };
+    var claimed = null;
+    ref.transaction(function(cur){
+      if(cur === null){
+        claimed = 'p1';
+        var room = { status: 'waiting', createdAt: nowS(), players: {} };
+        room.players.p1 = pd; return room;
+      }
+      var pl = cur.players || {};
+      if(!pl.p1) claimed = 'p1';
+      else if(!pl.p2) claimed = 'p2';
+      else return;
+      pl[claimed] = pd; cur.players = pl;
+      if(cur.status === 'finished') cur.status = 'waiting';
+      return cur;
+    }).then(function(res){
+      if(!res || !res.committed || !claimed){
+        roomStatus.textContent = 'Bu oda dolu, başka kod dene';
+        youAreVal.textContent = 'giremedin'; return;
+      }
+      var sv = res.snapshot ? res.snapshot.val() : null;
+      var sp = (sv && sv.players) || {};
+      if(!sp[claimed]){ roomStatus.textContent = 'Odaya girilemedi'; return; }
+      mySlot = claimed; oppSlot = mySlot === 'p1' ? 'p2' : 'p1'; roomRef = ref;
+      youAreVal.textContent = myName(); refreshNames();
+      try{ ref.child('players/' + mySlot).onDisconnect().remove(); }catch(e){}
+      ref.on('value', onRoom, function(){ setFb('err', 'Oda dinlenemedi'); });
+      clearTimer(); stopCount(); phase = 'wait';
+      paletteEl.hidden = true; checkBtn.hidden = true;
+      titleEl.classList.remove('count');
+      titleEl.textContent = 'Odaya girdin';
+      textEl.textContent = 'Arkadaşın da aynı kodu girince Başlat aktif olur.';
+      startBtn.hidden = false; startBtn.textContent = 'Başlat';
+    }).catch(function(){ roomStatus.textContent = 'Odaya girilemedi, tekrar dene'; });
+  }
+  function playerText(p){
+    if(!p) return 'Bekleniyor';
+    if(p.done) return (p.eliminated ? 'Elendi' : 'Bitirdi') + ' — seviye ' + (p.level || 1) + ', ' + (p.score || 0) + ' puan, ' + fmtD(p.used || 0) + ' sn';
+    return 'Seviye ' + (p.level || 1) + ' • ' + (p.score || 0) + ' puan';
+  }
+  function resultText(label, p){
+    if(!p) return label + ' henüz yok';
+    if(!p.done) return label + ' hâlâ oynuyor — seviye ' + (p.level || 1) + ', ' + (p.score || 0) + ' puan';
+    return label + ' seviye ' + (p.level || 1) + '\'e ulaştı, ' + (p.score || 0) + ' puan, ' + fmtD(p.used || 0) + ' saniyede ' + (p.eliminated ? 'elendi' : 'bitirdi');
+  }
+  function onRoom(snap){
+    var data = snap.val();
+    if(!data){ roomData = null; roomStatus.textContent = 'Oda kapandı'; return; }
+    roomData = data;
+    var pl = data.players || {}, p1 = pl.p1 || null, p2 = pl.p2 || null;
+    var me = mySlot ? pl[mySlot] : null, opp = oppSlot ? pl[oppSlot] : null;
+    p1Stat.textContent = playerText(p1);
+    p2Stat.textContent = playerText(p2);
+    refreshNames();
+    p1Card.classList.toggle('me', mySlot === 'p1');
+    p2Card.classList.toggle('me', mySlot === 'p2');
+    p1Card.classList.toggle('done', !!(p1 && p1.done));
+    p2Card.classList.toggle('done', !!(p2 && p2.done));
+    var both = !!(p1 && p2);
+    roomStatus.textContent = data.status === 'playing' ? 'Yarış sürüyor' : (!both ? 'Arkadaşının girmesi bekleniyor' : 'İkiniz de odadasınız');
+    liveStartBtn.disabled = !both || data.status === 'playing';
+    liveStartBtn.textContent = (data.status === 'finished' || (p1 && p1.done) || (p2 && p2.done))
+      ? 'Tekrar yarış — ikiniz de aynı anda başlarsınız'
+      : 'Başlat — ikiniz de aynı anda başlarsınız';
+    if(mode === 'race' && mySlot){
+      liveProgress.hidden = false;
+      var ms = (raceActive || myDone) ? score : ((me && me.score) || 0);
+      var ml = (raceActive || myDone) ? level : ((me && me.level) || 1);
+      var os = (opp && opp.score) || 0, ol = (opp && opp.level) || 1;
+      myFill.style.width = Math.min(100, ms / MAX_SCORE * 100) + '%';
+      myCount.textContent = 'Seviye ' + ml + ' • ' + ms + ' puan';
+      oppFill.style.width = Math.min(100, os / MAX_SCORE * 100) + '%';
+      oppCount.textContent = 'Seviye ' + ol + ' • ' + os + ' puan';
+      if(myLpName) myLpName.textContent = myName();
+      if(oppLpName) oppLpName.textContent = nameFor(oppSlot, opp);
+    }
+    if(opp && opp.done && data.startAt && !myDone){
+      liveNotice.hidden = false;
+      liveNotice.textContent = nameFor(oppSlot, opp) + (opp.eliminated ? ' elendi' : ' bitirdi') + ' — seviye ' + (opp.level || 1) + ', ' + (opp.score || 0) + ' puan. Sen devam et!';
+      if(notifiedFor !== data.startAt){
+        notifiedFor = data.startAt;
+        if(navigator.vibrate) try{ navigator.vibrate([60, 40, 60]); }catch(e){}
+      }
+    }
+    if(data.status === 'playing' && data.startAt && startedFor !== data.startAt){
+      startedFor = data.startAt; notifiedFor = null; myDone = false;
+      liveNotice.hidden = true; liveResult.hidden = true; verdictEl.hidden = true;
+      scheduleStart(data);
+    }
+    if(me && me.done) showResult();
+  }
+  function scheduleStart(data){
+    clearTimer(); stopCount();
+    raceActive = false;
+    seed = data.seed || 1;
+    raceStartAt = data.startAt;
+    level = 1; score = 0; phase = 'wait';
+    target = []; placed = [];
+    for(var i = 0; i < CELLS; i++){ target.push(-1); placed.push(-1); }
+    paletteEl.hidden = true; checkBtn.hidden = true;
+    renderHud(); renderGrid();
+    titleEl.classList.add('count');
+    textEl.textContent = 'Aynı şekiller ikinizde de aynı anda açılıyor';
+    startBtn.hidden = true;
+    counting = true;
+    var startAt = data.startAt;
+    function tick(){
+      var rem = startAt - nowS();
+      if(rem <= 0){
+        stopCount();
+        titleEl.classList.remove('count');
+        raceActive = true;
+        newLevel();
+        return;
+      }
+      titleEl.textContent = Math.ceil(rem / 1000);
+    }
+    tick();
+    countTimer = setInterval(tick, 100);
+  }
+  function requestStart(){
+    syncName();
+    if(!window.__cigamesUser){
+      syncGate(); syncNote.hidden = false;
+      syncNote.textContent = 'Canlı yarış için Google ile giriş yapmalısın.';
+      return;
+    }
+    if(!roomRef || !mySlot){
+      codeInput.focus();
+      racePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var pl = (roomData && roomData.players) || {};
+    if(!(pl.p1 && pl.p2)){
+      syncNote.hidden = false;
+      syncNote.textContent = 'Önce arkadaşının odaya girmesini bekle';
+      return;
+    }
+    syncNote.hidden = true; liveNotice.hidden = true; liveResult.hidden = true;
+    var up = {};
+    up['status'] = 'playing';
+    up['seed'] = Math.floor(Math.random() * 2147483647) + 1;
+    up['startAt'] = nowS() + 3500;
+    ['p1', 'p2'].forEach(function(s){
+      up['players/' + s + '/level'] = 1;
+      up['players/' + s + '/score'] = 0;
+      up['players/' + s + '/done'] = false;
+      up['players/' + s + '/eliminated'] = false;
+      up['players/' + s + '/used'] = null;
+    });
+    roomRef.update(up).catch(function(){
+      syncNote.hidden = false;
+      syncNote.textContent = 'Başlatılamadı, tekrar dene';
+    });
+  }
+  function showResult(){
+    if(!roomData || !mySlot) return;
+    var pl = roomData.players || {}, me = pl[mySlot], opp = pl[oppSlot];
+    if(!me || !me.done) return;
+    liveResult.hidden = false;
+    var mn = nameFor(mySlot, me), on = nameFor(oppSlot, opp);
+    myResultEl.textContent = resultText(mn + ':', me);
+    oppResultEl.textContent = resultText(on + ':', opp);
+    if(opp && opp.done){
+      if(roomData.status !== 'finished' && roomRef){
+        try{ roomRef.update({ status: 'finished' }); }catch(e){}
+      }
+      liveNotice.hidden = true;
+      var msg;
+      if((me.score || 0) !== (opp.score || 0)){
+        msg = ((me.score || 0) > (opp.score || 0) ? mn : on) + ' kazandı — ' + (me.score || 0) + ' puana ' + (opp.score || 0) + ' puan';
+      } else if((me.used || 0) !== (opp.used || 0)){
+        msg = ((me.used || 0) < (opp.used || 0) ? mn : on) + ' kazandı — skorlar eşit ama daha hızlı bitirdi (' + fmtD(me.used || 0) + ' sn / ' + fmtD(opp.used || 0) + ' sn)';
+      } else {
+        msg = 'Berabere — ikiniz de ' + (me.score || 0) + ' puan yaptınız';
+      }
+      verdictEl.hidden = false;
+      verdictEl.textContent = msg;
+    } else {
+      verdictEl.hidden = false;
+      verdictEl.textContent = on + ' adlı oyuncunun bitirmesini bekleniyor';
+    }
+  }
+  function leaveRoom(){
+    detach(); clearTimer(); stopCount();
+    raceCode = ''; roomBox.hidden = true;
+    liveProgress.hidden = true; liveNotice.hidden = true; liveResult.hidden = true; syncNote.hidden = true;
+    phase = 'idle'; level = 1; score = 0;
+    target = []; placed = [];
+    for(var i = 0; i < CELLS; i++){ target.push(-1); placed.push(-1); }
+    paletteEl.hidden = true; checkBtn.hidden = true;
+    titleEl.classList.remove('count');
+    startBtn.hidden = false;
+    titleEl.textContent = 'Önce oda kodu gir';
+    textEl.textContent = 'Yukarıdan kod oluştur ya da arkadaşının kodunu gir.';
+    startBtn.textContent = 'Başla';
+    renderHud(); renderGrid();
+  }
+  function setMode(m){
+    mode = m;
+    clearTimer(); stopCount();
+    modeSoloBtn.classList.toggle('active', m === 'solo');
+    modeRaceBtn.classList.toggle('active', m === 'race');
+    racePanel.hidden = (m !== 'race');
+    hintSolo.hidden = (m !== 'solo');
+    hintRace.hidden = (m !== 'race');
+    liveProgress.hidden = (m !== 'race' || !roomRef);
+    titleEl.classList.remove('count');
+    startBtn.hidden = false;
+    phase = 'idle'; level = 1; score = 0;
+    target = []; placed = [];
+    for(var i = 0; i < CELLS; i++){ target.push(-1); placed.push(-1); }
+    paletteEl.hidden = true; checkBtn.hidden = true;
+    renderHud(); renderGrid();
+    if(m === 'solo'){
+      liveResult.hidden = true; liveNotice.hidden = true;
+      titleEl.textContent = 'Hazır mısın';
+      textEl.textContent = 'Başla\'ya basınca 4x4 tabloda renkli şekiller birkaç saniye görünür, sonra kaybolur. Alttaki paletten şekil seçip hücreye dokunarak aynısını yerleştir, sonra Kontrol Et\'e bas. Her seviyede bir şekil artar.';
+      startBtn.textContent = 'Başla';
+    } else {
+      initFb(); syncGate();
+      if(!window.__cigamesUser){
+        titleEl.textContent = 'Giriş gerekli';
+        textEl.textContent = 'Canlı yarış için Google ile giriş yapmalısın. Yukarıdaki kutudan giriş yap ya da ana sayfadaki Hesabım bölümünü kullan.';
+        startBtn.textContent = 'Tekrar dene';
+      } else if(roomRef && mySlot){
+        titleEl.textContent = 'Oda hazır';
+        textEl.textContent = 'Kod ' + raceCode;
+        startBtn.textContent = 'Başlat';
+      } else {
+        titleEl.textContent = 'Önce oda kodu gir';
+        textEl.textContent = 'Kod oluştur ya da arkadaşının kodunu gir.';
+        startBtn.textContent = 'Başla';
+      }
+    }
+    refreshNames();
+  }
+
+  modeSoloBtn.addEventListener('click', function(){ setMode('solo'); });
+  modeRaceBtn.addEventListener('click', function(){ setMode('race'); });
+  nameInput.addEventListener('input', function(){
+    if(nameInput.value.length > 20) nameInput.value = nameInput.value.slice(0, 20);
+    refreshNames(); syncName();
+  });
+  document.getElementById('skJoinBtn').addEventListener('click', function(){
+    var c = cleanCode(codeInput.value);
+    if(c.length < 3){ codeInput.focus(); codeInput.value = c; return; }
+    codeInput.value = c; joinRoom(c);
+  });
+  codeInput.addEventListener('input', function(){ codeInput.value = cleanCode(codeInput.value); });
+  codeInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('skJoinBtn').click(); }
+  });
+  document.getElementById('skGenBtn').addEventListener('click', function(){
+    if(!window.__cigamesUser){
+      syncGate(); roomBox.hidden = false;
+      roomStatus.textContent = 'Canlı yarış için önce Google ile giriş yapmalısın.';
+      return;
+    }
+    var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+    for(var i = 0; i < 4; i++) c += L.charAt(Math.floor(Math.random() * L.length));
+    codeInput.value = c; joinRoom(c);
+  });
+  liveStartBtn.addEventListener('click', function(){
+    requestStart();
+    document.getElementById('skBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('skLeaveBtn').addEventListener('click', leaveRoom);
+  document.querySelectorAll('#view-sekil [data-gate-signin]').forEach(function(b){
+    b.addEventListener('click', function(){ if(window.__cigamesSignIn) window.__cigamesSignIn(); });
+  });
+  startBtn.addEventListener('click', function(){
+    if(counting) return;
+    if(mode === 'solo'){ startGame(); return; }
+    if(!roomRef){
+      codeInput.focus();
+      racePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    requestStart();
+  });
   checkBtn.addEventListener('click', check);
-  document.getElementById('skRestartBtn').addEventListener('click', startGame);
+  document.getElementById('skRestartBtn').addEventListener('click', function(){
+    if(mode === 'solo'){ startGame(); return; }
+    if(!roomRef){ codeInput.focus(); return; }
+    requestStart();
+  });
+  window.addEventListener('beforeunload', function(){
+    if(roomRef && mySlot) try{ roomRef.child('players/' + mySlot).remove(); }catch(e){}
+  });
   function applyRecords(rec){
     if(!rec || !rec.sekil) return;
     if(rec.sekil.bestScore != null && rec.sekil.bestScore > bestScore) bestScore = rec.sekil.bestScore;
@@ -4267,11 +4797,17 @@
   var prev = window.__cigamesOnShow;
   window.__cigamesOnShow = function(name){
     if(prev) prev(name);
-    if(name !== 'sekil') clearTimer();
+    if(name !== 'sekil'){
+      clearTimer(); stopCount();
+      if(mode === 'race' && roomRef) leaveRoom();
+    } else {
+      syncGate();
+    }
   };
   for(var i = 0; i < CELLS; i++){ target.push(-1); placed.push(-1); }
   renderHud();
   renderGrid();
+  syncGate();
 })();
 </script>
 
